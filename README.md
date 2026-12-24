@@ -119,5 +119,5 @@ Pushes to `main` that touch `site/` deploy automatically. One-time repo setting:
 
 ## License
 
-Dual-licensed **AGPL-3.0-or-later OR commercial** — see [LICENSING.md](LICENSING.md). No
+Licensed under **AGPL-3.0-or-later** — see [LICENSING.md](LICENSING.md). No
 external code contributions are accepted ([CONTRIBUTING.md](CONTRIBUTING.md)).

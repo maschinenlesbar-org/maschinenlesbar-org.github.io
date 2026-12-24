@@ -5,7 +5,7 @@ ref: open-source
 title: Open source
 eyebrow: Open source and service
 heading: The code is open. What we derive from it is a service.
-description: "What is open source at maschinenlesbar.org (the API wrappers, AGPL or commercial) and what is a service (dataset, search, hosted MCP)."
+description: "What is open source at maschinenlesbar.org (the API wrappers, AGPL) and what is a service (dataset, search, hosted MCP)."
 intro: >-
   The code that wraps public endpoints is open source. What we derive from the public web,
   the curated sources, the index and the search over it, and running all of it for you, is
@@ -18,13 +18,10 @@ intro: >-
   its MCP server with the container image. Licensed under the
   [AGPL-3.0-or-later](https://www.gnu.org/licenses/agpl-3.0.html): run it yourself for
   free; whoever runs a modified version as a network service publishes the changes.
-- **A commercial license**, in parallel, for building the wrappers into a proprietary
-  product without the AGPL's obligations.
 - **The classifiers**: the models that tell a Drucksache, a notice or a speech from a
   listing, a calendar or a login page. {% include status.html status="making" %}
 
-Offering both licenses needs a single copyright holder, so we don't accept external code
-contributions. Bug reports and AGPL forks are welcome; each repository's `LICENSING.md`
+We don't accept external code contributions. Bug reports and AGPL forks are welcome; each repository's `LICENSING.md`
 and `CONTRIBUTING.md` have the details.
 
 ## Service
