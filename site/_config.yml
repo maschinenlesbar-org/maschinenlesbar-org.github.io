@@ -13,6 +13,10 @@ plugins_url: https://maschinenlesbar.org/plugins/
 marketplace: maschinenlesbar
 marketplace_repo: maschinenlesbar-org/plugins
 
+# How to get in touch: the invite link of the Discord server. The home page's contact
+# section and every page's footer link it.
+discord_url: https://discord.gg/dX3fs8nGZk
+
 # Every language gets the full site; strings live in _data/i18n/<lang>.yml.
 # The default language is served at the root, the others under /<lang>/.
 languages: [en, de]

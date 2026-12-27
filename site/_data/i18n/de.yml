@@ -91,6 +91,13 @@ links:
   npm_title: npm
   npm_text: "Jedes Tool als npm-Paket unter <code>@maschinenlesbar.org</code>."
 
+contact:
+  title: Kontakt
+  text: >-
+    Fragen, Ideen oder Rückmeldungen? Sie erreichen uns auf Discord: Treten Sie dem Server
+    bei und schreiben Sie uns dort.
+  link: Zum Discord-Server
+
 notfound:
   title: Seite nicht gefunden
   text: >-
@@ -107,5 +114,6 @@ copy:
 footer:
   tagline: Staat und Verwaltung, durchsuchbar und maschinenlesbar.
   plugins: Plugins für Claude Code
+  contact: Kontakt über Discord
   feed: Atom-Feed
   license: AGPL-3.0-or-later

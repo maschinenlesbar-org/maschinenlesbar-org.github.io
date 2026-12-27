@@ -90,6 +90,13 @@ links:
   npm_title: npm
   npm_text: "Every tool as an npm package under <code>@maschinenlesbar.org</code>."
 
+contact:
+  title: Contact
+  text: >-
+    Questions, ideas or feedback? Reach us on Discord: join the server and write to us
+    there.
+  link: Join the Discord server
+
 notfound:
   title: Page not found
   text: >-
@@ -106,5 +113,6 @@ copy:
 footer:
   tagline: German public-sector information, searchable and machine-readable.
   plugins: Claude Code plugins
+  contact: Contact on Discord
   feed: Atom feed
   license: AGPL-3.0-or-later

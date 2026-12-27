@@ -100,6 +100,10 @@ switch. Pushing it to `main` publishes it.
 The home page's copy is in `site/_data/i18n/en.yml` and `de.yml`; the content pages carry
 their own.
 
+The contact link is the Discord server's invite, `discord_url` in `site/_config.yml`. The
+home page's contact section and every page's footer use it. The invite must be one that
+never expires.
+
 ## Build and preview locally
 
 Needs Node.js ≥ 22.12, Ruby 3.4 and Bundler.
