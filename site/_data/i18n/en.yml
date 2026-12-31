@@ -6,7 +6,7 @@ name: English
 site:
   title: maschinenlesbar.org
   description: >-
-    A search index over 12,000 German public-sector sources and open-source wrappers for
+    A search index over 12,000 German public-sector sources and open-source tools for
     the official APIs: on the web, the command line and over MCP.
   # The home page's <title>, the locale for Open Graph, and the default link-preview image
   # (rendered from scripts/social-image.html).
@@ -14,12 +14,6 @@ site:
   locale: en_US
   image: /assets/img/social-en.png
   image_alt: "maschinenlesbar.org: German public-sector information, searchable and machine-readable."
-
-nav:
-  label: Main
-  github: GitHub
-  language: Language
-  skip: Skip to content
 
 status:
   available: Available
@@ -33,7 +27,7 @@ hero:
     trying to make government machine readable since 2012
   lead: >-
     A search index over around 12,000 public sources, from the Bundestag down to individual
-    municipalities, and wrappers around the official APIs of federal, state and local
+    municipalities, and tools for the official APIs of federal, state and local
     bodies. One finds the source, the other fetches its live, structured data.
 
 halves:
@@ -43,18 +37,17 @@ halves:
   search_text: >-
     Full-text search across the German public web, federal to municipal. Every hit says
     where it comes from.
-  wrappers_question: What does the source say right now?
-  cli_title: schland cli
+  tools_question: What does the source say right now?
+  cli_title: Command-line tools
   cli_text: >-
-    The API wrappers on the command line: one tool per official API, for people and
-    scripts.
-  mcp_title: schland mcp
+    One tool per official API, for people and scripts.
+  mcp_title: MCP servers
   mcp_text: >-
-    The wrappers as MCP servers, for agents: tools for the questions an agent asks, on the
-    same client as the CLI.
+    The same APIs for agents: answers to the questions an agent asks, on the same client
+    as the command-line tool.
   handoff: >-
-    The handoff is the point. The index finds a source, and the matching wrapper fetches
-    its live data. When a wrapper's answer cites a document, the index has it in full.
+    The handoff is the point. The index finds a source, and the matching tool fetches
+    its live data. When a tool's answer cites a document, the index has it in full.
   more: How it fits together
 
 surfaces:
@@ -73,7 +66,7 @@ surfaces:
 
 blog:
   title: Blog
-  intro: Notes on the search index, the wrappers, releases, and the APIs behind them.
+  intro: Notes on the search index, the tools, releases, and the APIs behind them.
   latest: From the blog
   all: All posts
   back: All posts
@@ -113,9 +106,5 @@ copy:
   failed: Copying failed — select the text instead.
 
 footer:
-  tagline: German public-sector information, searchable and machine-readable.
-  search: Search (in German)
-  plugins: Claude Code plugins
-  contact: Contact on Discord
   feed: Atom feed
   license: AGPL-3.0-or-later

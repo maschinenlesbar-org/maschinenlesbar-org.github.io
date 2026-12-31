@@ -35,15 +35,15 @@ One API over both datasets: full-text search, facets, and documents as of a
 date. Every hit carries its provenance: the source, the URL, and when it was fetched. The
 same API serves two surfaces:
 
-- **[Web search]({{ site.search_url }})**, for people, in German. {% include status.html status="invited" %}
+- **[Web search]({{ site.data.shell.search_url }})**, for people, in German. {% include status.html status="invited" %}
   You need an invitation code; ask for one [on Discord]({{ site.discord_url }}).
 - **A search tool over MCP**, for agents. {% include status.html status="making" %}
 
 ## From a hit to live data
 
 The index answers *where is this?* Where the source has an official API, the matching
-[wrapper]({{ '/wrappers/' | relative_url }}) answers *what does it say right now?*, live
-and structured. And when a wrapper's answer cites a document, the index retrieves it in
+[tool]({{ '/wrappers/' | relative_url }}) answers *what does it say right now?*, live
+and structured. And when a tool's answer cites a document, the index retrieves it in
 full.
 
 [How it fits together: Two datasets and a facade →]({% post_url 2026-10-15-two-datasets-and-a-facade %})

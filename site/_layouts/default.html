@@ -15,7 +15,7 @@
 {%- endcomment -%}
 {%- if page.title -%}
   {%- assign share_title = page.seo_title | default: page.title -%}
-  {%- assign doc_title = share_title | append: ' — ' | append: t.site.title -%}
+  {%- assign doc_title = share_title | append: site.data.shell[page.lang].separator | append: t.site.title -%}
 {%- else -%}
   {%- assign share_title = t.site.home_title -%}
   {%- assign doc_title = t.site.home_title -%}
@@ -76,16 +76,14 @@
   {%- for sheet in sheets %}
   <link rel="stylesheet" href="{{ '/assets/vendor/fylgja/' | append: sheet | append: '.css' | relative_url }}">
   {%- endfor %}
-  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  {%- assign sheets = "tokens,shell,site" | split: "," %}
+  {%- for sheet in sheets %}
+  <link rel="stylesheet" href="{{ '/assets/css/' | append: sheet | append: '.css' | relative_url }}">
+  {%- endfor %}
   <script type="module" src="{{ '/assets/js/copy-command.js' | relative_url }}"></script>
 </head>
 <body>
-  <a class="sr-only skip-link" href="#main">{{ t.nav.skip }}</a>
-
-  <header class="site-header">
-    <nav class="container" aria-label="{{ t.nav.label }}">
-      <a class="brand" href="{{ home | relative_url }}">maschinenlesbar<span class="brand-tld">.org</span></a>
-      <ul role="list">
+  {%- capture menu %}
         {%- for ref in site.data.nav %}
         {%- assign item = site.pages | where: "ref", ref | where: "lang", page.lang | first %}
         {%- assign current = false %}
@@ -93,33 +91,19 @@
         {%- if ref == "blog" and page.layout == "post" %}{% assign current = true %}{% endif %}
         <li><a href="{{ item.url | relative_url }}"{% if current %} aria-current="page"{% endif %}>{{ item.nav | default: item.title }}</a></li>
         {%- endfor %}
-        <li><a href="https://github.com/{{ site.org }}">{{ t.nav.github }}</a></li>
-        {%- for alt in alternates %}
-        {%- unless alt.lang == page.lang %}
-        <li class="lang-switch"><a href="{{ alt.url | relative_url }}" hreflang="{{ alt.lang }}" lang="{{ alt.lang }}"><span class="sr-only">{{ t.nav.language }}: </span>{{ site.data.i18n[alt.lang].name }}</a></li>
-        {%- endunless %}
-        {%- endfor %}
-      </ul>
-    </nav>
-  </header>
+  {%- endcapture %}
+  {% include site-header.html menu=menu %}
 
   <main id="main" class="container">
     {{ content }}
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p><strong>maschinenlesbar.org</strong> — {{ t.footer.tagline }}</p>
-      <p>
-        <a href="https://github.com/{{ site.org }}">github.com/{{ site.org }}</a> ·
-        <a href="https://www.npmjs.com/org/{{ site.npm_scope }}">npm @{{ site.npm_scope }}</a> ·
-        <a href="{{ site.search_url }}">{{ t.footer.search }}</a> ·
-        <a href="{{ plugins_home }}">{{ t.footer.plugins }}</a> ·
-        <a href="{{ site.discord_url }}">{{ t.footer.contact }}</a> ·
-        <a href="{{ feed | relative_url }}">{{ t.footer.feed }}</a> ·
-        {{ t.footer.license }}
-      </p>
-    </div>
-  </footer>
+  {%- capture own %}
+        <li><a href="https://github.com/{{ site.org }}">GitHub</a></li>
+        <li><a href="https://www.npmjs.com/org/{{ site.npm_scope }}">npm</a></li>
+        <li><a href="{{ feed | relative_url }}">{{ t.footer.feed }}</a></li>
+        <li>{{ t.footer.license }}</li>
+  {%- endcapture %}
+  {% include site-footer.html own=own %}
 </body>
 </html>

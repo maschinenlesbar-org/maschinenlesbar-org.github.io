@@ -1,5 +1,5 @@
-/* The colours and measures every website of maschinenlesbar.org shares. The stylesheets of the
-   36 static sites hold the same values; `node kit/sync.mjs --check` compares them. */
+/* The colours and measures every website of maschinenlesbar.org shares. A site must not set
+   them again in its site.css; `node kit/sync.mjs --check` looks for that. */
 
 :root {
   --brand: hsl(203 86% 30%);

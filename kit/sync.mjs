@@ -43,16 +43,26 @@ const sites = () => {
   return [{ name: 'website', isTool: false, folder: join(website, 'site') }, ...others];
 };
 
-/** The shared colours and measures of a stylesheet, as "light --brand: ..." lines. */
+/** The variables a stylesheet sets on :root, as {"light --brand": value, "dark --brand": value}. */
 const tokens = (css) => {
   const [light, dark = ''] = css.split('@media (prefers-color-scheme: dark)');
   const read = (part, theme) => {
     const root = /:root\s*\{([^}]*)\}/.exec(part);
-    return root === null ? [] : [...root[1].matchAll(/(--[\w-]+:[^;]*);/g)].map(([, t]) => `${theme} ${t}`);
+    const pairs = root === null ? [] : [...root[1].matchAll(/(--[\w-]+):\s*([^;]*);/g)];
+    return pairs.map(([, name, value]) => [`${theme} ${name}`, value]);
   };
-  return [...read(light, 'light'), ...read(dark, 'dark')];
+  return Object.fromEntries([...read(light, 'light'), ...read(dark, 'dark')]);
 };
-const sharedTokens = tokens(readFileSync(join(kit, 'tokens.css'), 'utf8'));
+const TOKENS = 'assets/css/tokens.css';
+const sharedTokens = tokens(readFileSync(join(kit, 'common', TOKENS), 'utf8'));
+
+/** Shared colours this site has another value for. Sites before version 2 have no tokens.css. */
+const otherTokens = (folder, files) => {
+  const own = tokens(readFileSync(join(folder, 'assets/css/site.css'), 'utf8'));
+  return Object.entries(sharedTokens)
+    .filter(([name, value]) => (name in own ? own[name] !== value : !(TOKENS in files)))
+    .map(([name, value]) => `${name} should be ${value}, see tokens.css in the kit`);
+};
 
 const kitFileOf = (folder) => join(folder, 'kit.json');
 const readKitFile = (folder) =>
@@ -68,8 +78,7 @@ const problemsOf = ({ folder, isTool }) => {
   if (state.version === version && !sameFiles(state.files, isTool)) {
     problems.push(`the kit changed since it was copied, but kit/VERSION is still ${version}`);
   }
-  const css = tokens(readFileSync(join(folder, 'assets/css/site.css'), 'utf8'));
-  problems.push(...sharedTokens.filter((t) => !css.includes(t)).map((t) => `other value than kit/tokens.css: ${t}`));
+  problems.push(...otherTokens(folder, state.files));
   return problems;
 };
 

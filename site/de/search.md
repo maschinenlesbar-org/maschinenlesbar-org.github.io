@@ -36,15 +36,15 @@ Eine Schnittstelle für beide Datensätze: Volltextsuche, Filter und Dokumente
 zu einem Stichtag. Jeder Treffer nennt seine Herkunft: die Quelle, die URL und wann sie
 abgerufen wurde. Dieselbe Schnittstelle bedient zwei Oberflächen:
 
-- **[Websuche]({{ site.search_url }})** für Menschen. {% include status.html status="invited" %}
+- **[Websuche]({{ site.data.shell.search_url }})** für Menschen. {% include status.html status="invited" %}
   Sie brauchen einen Einladungscode; fragen Sie [auf Discord]({{ site.discord_url }}) danach.
 - **Ein Such-Tool über MCP** für Agenten. {% include status.html status="making" %}
 
 ## Vom Treffer zu den aktuellen Daten
 
 Der Index beantwortet *Wo steht das?* Hat die Quelle eine amtliche API, beantwortet der
-passende [Wrapper]({{ '/de/wrappers/' | relative_url }}) *Was sagt sie gerade?* – aktuell
-und strukturiert. Und verweist die Antwort eines Wrappers auf ein Dokument, holt der Index
+passende [Tool]({{ '/de/wrappers/' | relative_url }}) *Was sagt sie gerade?* – aktuell
+und strukturiert. Und verweist die Antwort eines Tools auf ein Dokument, holt der Index
 es vollständig.
 
 [Wie alles zusammenspielt: Zwei Datensätze und eine Fassade →]({% post_url de/2026-10-15-zwei-datensaetze-und-eine-fassade %})

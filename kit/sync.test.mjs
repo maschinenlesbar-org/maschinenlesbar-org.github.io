@@ -25,7 +25,7 @@ beforeEach(() => {
   mkdirSync(join(website, 'site/assets/css'), { recursive: true });
   mkdirSync(tool, { recursive: true });
   writeFileSync(join(website, 'site/_data/sites.yml'), '# the sites\n- one-cli\n');
-  cpSync(join(here, 'tokens.css'), join(website, 'site/assets/css/site.css'));
+  writeFileSync(join(website, 'site/assets/css/site.css'), 'main { padding: 0 }\n');
   assert.equal(sync().status, 0);
 });
 afterEach(() => rmSync(root, { recursive: true, force: true }));
@@ -38,7 +38,7 @@ test('after copying, the check finds nothing', () => {
 });
 
 test('the website gets only what all sites share', () => {
-  assert.ok(existsSync(join(website, 'site/_includes/copy.html')));
+  assert.ok(existsSync(join(website, 'site/_includes/site-header.html')));
   assert.ok(!existsSync(join(website, 'site/_plugins/project.rb')));
 });
 
@@ -74,12 +74,20 @@ test('a change of the kit needs a new version; an older copy is only a note', ()
   assert.match(sync('--check').output, /1 CLI sites at version 99/);
 });
 
-test('another value for a shared colour is noticed', () => {
+test('a shared colour must not get another value in a site', () => {
   const css = join(website, 'site/assets/css/site.css');
-  writeFileSync(css, readFileSync(css, 'utf8').replace('hsl(200 85% 64%)', 'red'));
+  writeFileSync(css, ':root { --own: 1px; }\n@media (prefers-color-scheme: dark) { :root { --brand: red; } }\n');
   const { status, output } = sync('--check');
   assert.equal(status, 1);
-  assert.match(output, /dark --brand: hsl\(200 85% 64%\)/);
+  assert.match(output, /dark --brand should be hsl\(200 85% 64%\)/);
+  assert.doesNotMatch(output, /--own|light/);
+});
+
+test('the texts of header and footer have the same keys in both languages', () => {
+  const text = readFileSync(join(here, 'common/_data/shell.yml'), 'utf8');
+  const keys = (lang) => [...text.split(`\n${lang}:\n`)[1].split('\n\n')[0].matchAll(/^  (\w+):/gm)].map(([, k]) => k);
+  assert.ok(keys('en').length > 5);
+  assert.deepEqual(keys('de'), keys('en'));
 });
 
 test('an unknown site or option is refused', () => {

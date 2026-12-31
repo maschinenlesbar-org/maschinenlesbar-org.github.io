@@ -1,27 +1,27 @@
 ---
 layout: page
 lang: en
-ref: wrappers
-title: API wrappers
-nav: Wrappers
-eyebrow: API wrappers
+ref: tools
+title: Tools
+seo_title: Tools for official German public-sector APIs
+eyebrow: Tools
 heading: What does the source say right now?
-description: "Open-source wrappers around official German public-sector APIs: a typed client, a command-line tool and an MCP server per API."
+description: "Open-source tools for official German public-sector APIs: a typed client, a command-line tool and an MCP server per API."
 intro: >-
   The official APIs of the German public sector are documented unevenly, each one works
-  differently, and they change often. A wrapper absorbs one API's quirks and changes behind
+  differently, and they change often. A tool absorbs one API's quirks and changes behind
   an interface that stays put.
 ---
 
 ## One template for every API
 
-Every wrapper is built to the same template. A typed client does the real integration
+Every tool is built to the same template. A typed client does the real integration
 work: requests, retries on `429` and `503` that honour `Retry-After`, timeouts, input
 checks, error mapping, and credentials that never leave their host. Thin layers sit on
 top: a command-line tool for people and an MCP server for agents. Both share the client,
 and the use cases live there too: the MCP tools answer the questions an agent asks (a
 politician's voting record, the weather warnings for a place) next to the plain lookups.
-So each further wrapper costs little.
+So each further tool costs little.
 
 ## Three ways to use one
 
@@ -36,7 +36,7 @@ No runtime HTTP dependencies: everything is built on Node.js itself.
 
 ## Running an MCP server
 
-Every wrapper's server is an npm package, `@maschinenlesbar.org/<api>-mcp`, and a
+Every tool's server is an npm package, `@maschinenlesbar.org/<api>-mcp`, and a
 multi-arch container image, `ghcr.io/{{ site.org }}/<api>-mcp`. It speaks MCP on stdio, or
 over Streamable HTTP when you start it with `--transport http`. For the FIM Portal API,
 in Claude Code:
@@ -54,7 +54,7 @@ credentials. Releases can't be changed once published; each one carries SBOMs fo
 package and the image, and the image's provenance is signed, so
 `gh attestation verify` can check it against the release that built it.
 
-## The wrappers today
+## The tools today
 
 Parliament and transparency, statistics, weather and water levels, energy, warnings,
 labour and more. The [tool list]({{ site.plugins_url }}) has every one of them, each with
@@ -62,5 +62,5 @@ its own website, its commands and its skills. All are open source on
 [GitHub](https://github.com/{{ site.org }}) and published on
 [npm](https://www.npmjs.com/org/{{ site.npm_scope }}).
 
-The [FIM Portal wrapper]({{ '/fim-portal-cli/' | relative_url }}) is the reference
+The [FIM Portal tool]({{ '/fim-portal-cli/' | relative_url }}) is the reference
 implementation: it defines the template the others follow.

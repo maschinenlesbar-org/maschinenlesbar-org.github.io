@@ -3,7 +3,7 @@
 The website of **maschinenlesbar.org**, served at <https://maschinenlesbar.org/>
 (English) and <https://maschinenlesbar.org/de/> (Deutsch). It presents the two halves of
 maschinenlesbar.org: the **search index** over around 12,000 public sources (*where is it?*)
-and the **API wrappers** around the official APIs (*what does the source say right now?*),
+and the **tools** for the official APIs (*what does the source say right now?*),
 the surfaces they reach people and agents through (web, command line, MCP), what is open
 source and what is a service, and the blog. The individual tools are listed on the
 [plugin marketplace site](https://maschinenlesbar.org/plugins/), not here.
@@ -26,7 +26,8 @@ site/_includes/             lang.html (t, home, blog_home, feed, plugins_home fo
                             making" badge), copy.html, post-list.html, feed.xml (Atom)
 site/index.html, site/de/   the two home pages (front matter only; copy in _data/i18n)
 site/search.md              the search index        (German: site/de/search.md)
-site/wrappers.md            the API wrappers        (German: site/de/wrappers.md)
+site/wrappers.md            the tools (ref: tools)  (German: site/de/wrappers.md); it keeps
+                            its old address
 site/open-source.md         open source and service (German: site/de/open-source.md)
 site/blog/, site/de/blog/   the two blog indexes (front matter only)
 site/_posts/                English posts
@@ -43,7 +44,7 @@ site/_includes/structured-data.html
                             schema.org JSON-LD: Organization + WebSite, BlogPosting
 site/_data/sites.yml        the other sites under the domain (plugins, every CLI): a new CLI gets a line
 site/components/*.ts        banira web components: <copy-command>
-site/assets/css/site.css    site styles on top of Fylgja
+site/assets/css/site.css    what only this site needs on top of Fylgja and the kit's two stylesheets
 site/scripts/vendor-css.mjs copies the pinned Fylgja stylesheets into assets/vendor/
 kit/                        the originals of the files shared by all websites, see below
 site/kit.json               version and checksums of the shared files copied into this site
@@ -103,8 +104,8 @@ The home page's copy is in `site/_data/i18n/en.yml` and `de.yml`; the content pa
 their own.
 
 The contact link is the Discord server's invite, `discord_url` in `site/_config.yml`. The
-home page's contact section and every page's footer use it. The invite must be one that
-never expires.
+home page's contact section uses it, and the footer of every website leads there. The
+invite must be one that never expires.
 
 ## Build and preview locally
 
@@ -125,12 +126,24 @@ in `kit/`, and every repository has copies, so each site builds on its own.
 
 ```
 kit/VERSION          a whole number, raised with every change of the kit
-kit/common/          copied to all 36 sites
+kit/common/          copied to all 36 sites: header and footer (_includes/site-*.html, texts in
+                     _data/shell.yml), their styles (assets/css/shell.css), the shared colours
+                     (assets/css/tokens.css), copy button, build files
 kit/cli/             copied to the CLI sites as well: layouts, texts, styles, build scripts
-kit/tokens.css       the shared colours and measures; compared with every site.css, not copied yet
 kit/sync.mjs         copies and checks; it never commits or publishes
 kit/sync.test.mjs    its tests
 ```
+
+The header has three parts: maschinenlesbar.org, the name of the part (Tools, or a tool), and
+that part's menu. A layout captures the `<li>` elements of its menu and of the second footer
+row and passes them on:
+
+```liquid
+{% include site-header.html part="Tools" part_href="/plugins/" menu=menu %}
+{% include site-footer.html own=own %}
+```
+
+A site.css must not give a shared colour another value; `--check` reports it.
 
 To change a shared file:
 

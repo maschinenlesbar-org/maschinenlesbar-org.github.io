@@ -6,18 +6,12 @@ name: Deutsch
 site:
   title: maschinenlesbar.org
   description: >-
-    Ein Suchindex über 12.000 Quellen aus Staat und Verwaltung und quelloffene Wrapper um
+    Ein Suchindex über 12.000 Quellen aus Staat und Verwaltung und quelloffene Tools für
     die amtlichen APIs: im Web, auf der Kommandozeile und über MCP.
   home_title: "maschinenlesbar.org: Staat und Verwaltung, durchsuchbar und maschinenlesbar"
   locale: de_DE
   image: /assets/img/social-de.png
   image_alt: "maschinenlesbar.org: Staat und Verwaltung, durchsuchbar und maschinenlesbar."
-
-nav:
-  label: Hauptnavigation
-  github: GitHub
-  language: Sprache
-  skip: Zum Inhalt springen
 
 status:
   available: Verfügbar
@@ -31,8 +25,8 @@ hero:
     Seit 2012 auf dem Weg zu einer maschinenlesbaren Verwaltung.
   lead: >-
     Ein Suchindex über rund 12.000 öffentliche Quellen, vom Bundestag bis zur einzelnen
-    Gemeinde, und Wrapper um die amtlichen APIs von Bund, Ländern und Behörden. Der Index
-    findet die Quelle, der Wrapper holt ihre aktuellen Daten – strukturiert.
+    Gemeinde, und Tools für die amtlichen APIs von Bund, Ländern und Behörden. Der Index
+    findet die Quelle, das Tool holt ihre aktuellen Daten – strukturiert.
 
 halves:
   title: Zwei Hälften, ein System
@@ -40,18 +34,17 @@ halves:
   search_title: Suchindex
   search_text: >-
     Volltextsuche im öffentlichen deutschen Web, vom Bund bis zur Kommune. Jeder Treffer sagt, woher er stammt.
-  wrappers_question: Was sagt die Quelle gerade?
-  cli_title: schland cli
+  tools_question: Was sagt die Quelle gerade?
+  cli_title: Kommandozeilen-Tools
   cli_text: >-
-    Die API-Wrapper auf der Kommandozeile: ein Tool pro amtlicher API, für Menschen und
-    Skripte.
-  mcp_title: schland mcp
+    Ein Tool pro amtlicher API, für Menschen und Skripte.
+  mcp_title: MCP-Server
   mcp_text: >-
-    Die Wrapper als MCP-Server, für Agenten: Tools für die Fragen, die ein Agent stellt, auf
-    demselben Client wie die CLI.
+    Dieselben APIs für Agenten: Antworten auf die Fragen, die ein Agent stellt, auf
+    demselben Client wie das Kommandozeilen-Tool.
   handoff: >-
-    Entscheidend ist die Übergabe. Der Index findet eine Quelle, der passende Wrapper holt
-    ihre aktuellen Daten. Verweist die Antwort eines Wrappers auf ein Dokument, liefert der
+    Entscheidend ist die Übergabe. Der Index findet eine Quelle, das passende Tool holt
+    ihre aktuellen Daten. Verweist die Antwort eines Tools auf ein Dokument, liefert der
     Index es vollständig.
   more: Wie alles zusammenspielt
 
@@ -73,7 +66,7 @@ surfaces:
 
 blog:
   title: Blog
-  intro: Notizen zum Suchindex, zu den Wrappern, zu Releases und den APIs dahinter.
+  intro: Notizen zum Suchindex, zu den Tools, zu Releases und den APIs dahinter.
   latest: Aus dem Blog
   all: Alle Beiträge
   back: Alle Beiträge
@@ -113,9 +106,5 @@ copy:
   failed: Kopieren fehlgeschlagen – bitte den Text markieren.
 
 footer:
-  tagline: Staat und Verwaltung, durchsuchbar und maschinenlesbar.
-  search: Suche
-  plugins: Plugins für Claude Code
-  contact: Kontakt über Discord
   feed: Atom-Feed
   license: AGPL-3.0-or-later
