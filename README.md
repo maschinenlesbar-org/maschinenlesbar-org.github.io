@@ -69,8 +69,9 @@ Layout, language and permalink (`/blog/YYYY/MM/slug/`, `/de/blog/YYYY/MM/slug/`)
 the defaults in `site/_config.yml`. A post without a translation simply has no language
 switch. Pushing it to `main` publishes it.
 
-The contact link is the Discord server's invite, `discord_url` in `site/_config.yml`; the footer of
-every website leads to it. The invite must be one that never expires.
+Discord and Bluesky are linked in the footer of every website; the addresses are in
+`kit/common/_data/shell.yml`. The Discord invite must be one that never expires. The search has them
+in `portal/pages.py`.
 
 ## Build and preview locally
 

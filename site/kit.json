@@ -1,13 +1,13 @@
 {
   "about": "Shared files, copied from kit/ in maschinenlesbar-org/maschinenlesbar-org.github.io. Do not edit them here.",
-  "version": 4,
+  "version": 5,
   "files": {
     "Gemfile": "d9dc17c0c07c51b47402e13acc566981b670dd7507c61702f5f04ce44bb90d6e",
     "Gemfile.lock": "ccb6b89f9b886e9451fe8caea62f9d83ea8a3950ce10eb98b47fd5994caf1844",
-    "_data/shell.yml": "0be72e3af99c4c171cd8d080e5e7f026479937b206b4dd77a67b89635720cfb0",
+    "_data/shell.yml": "5b581f657e963e8394b706774bdbe539406bb30439ca7f15ba0c2477402fce95",
     "_includes/copy.html": "02ec81c6288df394b6986786d7a2b7a9b1ce210c5a256868a73638296a12fcf9",
     "_includes/shell.html": "477e118dc78384c311c39c497d4d711f3f6a883d521ee2ea8adc2c1e51114202",
-    "_includes/site-footer.html": "92c4d81bae31462a0a131956bbeb95d461a024aa1d96aa4396a6c5b199d7f150",
+    "_includes/site-footer.html": "23c213552a326cc2d469f1e4ea2c836b6ee61c839636d758d059fe572fc490aa",
     "_includes/site-header.html": "3cfe3358560ad56aac8ac086f02dc5ef4e8e1c47fb103f7adcfede96fa92ffb2",
     "assets/css/style.css": "a0b8db98d79578015da97d841d11f41f8aafcb7663b59daca05159d9dcf6f0cc",
     "components/copy-command.ts": "8050d22e3067ec44ebb987341455a06d19cd883831532e5903fd05188c4d7b65",

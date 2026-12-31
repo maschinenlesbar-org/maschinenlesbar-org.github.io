@@ -34,11 +34,11 @@ layout: default
 
 <h2 id="price">{{ s.price_title }}</h2>
 <p>{{ s.price_text }}</p>
-<p>{{ s.price_now }} <a href="{{ site.discord_url }}">{{ s.price_ask }}</a>.</p>
+<p>{{ s.price_now }} <a href="{{ site.data.shell.discord_url }}">{{ s.price_ask }}</a>.</p>
 
 <h2>{{ s.tools_title }}</h2>
 <p>{{ s.tools_text }}</p>
 <p><a href="{{ home | append: 'tools/' | relative_url }}">{{ s.tools_all }}</a></p>
 
 <h2 id="contact">{{ s.contact_title }}</h2>
-<p>{{ s.contact_text }} <a href="{{ site.discord_url }}">Discord</a>.</p>
+<p>{{ s.contact_text }} <a href="{{ site.data.shell.discord_url }}">Discord</a>.</p>
