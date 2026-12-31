@@ -1,110 +1,95 @@
 # Deutsche Oberflächentexte. Gleiche Schlüssel wie en.yml (sonst bricht der Build ab).
-# Die Menüeinträge kommen aus den Seiten selbst (_data/nav.yml).
+# Kopf und Fuß stehen in _data/shell.yml, die Tools in _data/tools.json.
 
 name: Deutsch
 
 site:
   title: maschinenlesbar.org
+  home_title: "maschinenlesbar.org – Suchmaschine für Politik und Verwaltung"
   description: >-
-    Ein Suchindex über 12.000 Quellen aus Staat und Verwaltung und quelloffene Tools für
-    die amtlichen APIs: im Web, auf der Kommandozeile und über MCP.
-  home_title: "maschinenlesbar.org: Staat und Verwaltung, durchsuchbar und maschinenlesbar"
+    Durchsucht rund 11.000 Websites von Parlamenten, Ministerien, Behörden, Kommunen,
+    Parteien und Abgeordneten, auch über MCP.
   locale: de_DE
   image: /assets/img/social-de.png
-  image_alt: "maschinenlesbar.org: Staat und Verwaltung, durchsuchbar und maschinenlesbar."
+  image_alt: "maschinenlesbar.org: Suchmaschine für Politik und Verwaltung"
 
-status:
-  available: Verfügbar
-  invited: Mit Einladung
-  making: In Arbeit
-
-hero:
-  eyebrow: Offene Daten, maschinenlesbar
-  title: Staat und Verwaltung, lesbar für Menschen und Agenten
-  intro: >-
-    Seit 2012 auf dem Weg zu einer maschinenlesbaren Verwaltung.
+start:
+  title: Suchmaschine für Politik und Verwaltung
   lead: >-
-    Ein Suchindex über rund 12.000 öffentliche Quellen, vom Bundestag bis zur einzelnen
-    Gemeinde, und Tools für die amtlichen APIs von Bund, Ländern und Behörden. Der Index
-    findet die Quelle, das Tool holt ihre aktuellen Daten – strukturiert.
-
-halves:
-  title: Zwei Hälften, ein System
-  search_question: Wo steht das?
-  search_title: Suchindex
-  search_text: >-
-    Volltextsuche im öffentlichen deutschen Web, vom Bund bis zur Kommune. Jeder Treffer sagt, woher er stammt.
-  tools_question: Was sagt die Quelle gerade?
-  cli_title: Kommandozeilen-Tools
-  cli_text: >-
-    Ein Tool pro amtlicher API, für Menschen und Skripte.
-  mcp_title: MCP-Server
+    Durchsucht werden rund 11.000 Websites von Parlamenten, Ministerien, Behörden,
+    Landkreisen, Städten und Gemeinden, von Parteien und Abgeordneten. Sonst nichts.
+  words: Suchwörter
+  search: Suchen
+  access: Für die Suche brauchen Sie einen Zugang.
+  login: Anmelden
+  or: oder
+  invite: Einladungscode einlösen
+  example: "Beispiel: „hebesatz grundsteuer 2026 beschluss“"
+  sources_title: Was durchsucht wird
+  sources:
+    - ["Bund und Länder", "Bundestag, Bundesrat, Landtage, Ministerien und Behörden"]
+    - ["Kommunen", "Landkreise, Städte und Gemeinden mit ihren Ratsinformationssystemen"]
+    - ["Parteien und Politiker", "Parteien, Fraktionen und die Websites von Abgeordneten"]
+    - ["Nicht dabei", "Medien, Unternehmen und Interessenverbände"]
+  sources_text: >-
+    Webseiten und PDF-Dateien im Volltext. Jeder Treffer führt zum Original und zeigt, wann
+    es gespeichert wurde.
+  mcp_title: Mit einem KI-Programm suchen
   mcp_text: >-
-    Dieselben APIs für Agenten: Antworten auf die Fragen, die ein Agent stellt, auf
-    demselben Client wie das Kommandozeilen-Tool.
-  handoff: >-
-    Entscheidend ist die Übergabe. Der Index findet eine Quelle, das passende Tool holt
-    ihre aktuellen Daten. Verweist die Antwort eines Tools auf ein Dokument, liefert der
-    Index es vollständig.
-  more: Wie alles zusammenspielt
+    Die Suche gibt es auch als MCP-Server. Sie tragen die Adresse einmal in Ihr KI-Programm
+    ein und melden sich an. Danach kann es in denselben Quellen suchen und die gefundenen
+    Seiten lesen.
+  price_title: Was es kostet
+  price_text: >-
+    Die Suche wird Geld kosten. Dafür gibt es keine Werbung, und wir verkaufen keine Daten
+    über Sie. Wonach Sie suchen, speichern wir nicht.
+  price_now: Solange wir testen, ist sie kostenlos. Einen Einladungscode bekommen Sie
+  price_ask: auf Discord
+  tools_title: Tools für Messwerte, Statistiken und Register
+  tools_text: >-
+    Solche Daten bieten Behörden über Schnittstellen (APIs) an. Dafür gibt es hier 34
+    Programme für die Kommandozeile, fast alle auch als MCP-Server. Sie sind kostenlos und
+    quelloffen.
+  tools_all: Alle Tools
+  contact_title: Kontakt
+  contact_text: Fragen beantworten wir auf
 
-surfaces:
-  title: Für Menschen und für Agenten
-  web_title: Im Browser
-  web_text: >-
-    Den Bestand im Web durchsuchen und von jedem Treffer zum Original gelangen. Dafür
-    brauchen Sie einen Einladungscode.
-  cli_title: Auf der Kommandozeile
-  cli_text: >-
-    Ein Kommandozeilen-Tool pro API, auf npm, dazu Skills, mit denen Claude Code es
-    bedienen kann.
-  mcp_title: Für Agenten, über MCP
-  mcp_text: >-
-    Ein MCP-Server pro API, auf npm und als Container-Image, zum Selbstbetrieb. Als
-    Nächstes folgen das Such-Tool und gehostete Server: finden und abrufen über einen
-    Endpunkt.
+tools:
+  title: Tools für Daten von Behörden und Parlamenten
+  lead: >-
+    34 Programme für die Kommandozeile. Sie rufen Daten direkt bei der jeweiligen Stelle ab.
+    33 gibt es auch als MCP-Server für Claude und andere KI-Programme. Alle sind kostenlos
+    und quelloffen.
+  documents: Dokumente wie Beschlüsse, Satzungen und Anfragen finden Sie über die
+  search: Suche
+  key: Schlüssel nötig
+  account: Konto nötig
+  plugins_title: Alle auf einmal in Claude Code
+  plugins_text: >-
+    Mit den Plugins lernt Claude Code, die Programme zu bedienen. Den Marketplace fügen Sie
+    einmal hinzu:
+  licence_title: Lizenz
+  licence_text: >-
+    Der Code steht unter der AGPL-3.0: Sie dürfen ihn benutzen und ändern. Wer eine geänderte
+    Fassung als Dienst anbietet, muss die Änderungen veröffentlichen. Für die Daten gelten die
+    Bedingungen der Stelle, von der sie kommen.
 
 blog:
   title: Blog
-  intro: Notizen zum Suchindex, zu den Tools, zu Releases und den APIs dahinter.
-  latest: Aus dem Blog
-  all: Alle Beiträge
+  intro: Neues über die Suche, die Tools und die Quellen.
   back: Alle Beiträge
-  empty: Noch keine Beiträge.
-  date_format: "%-d.%-m.%Y"
+  feed: Blog abonnieren (Atom)
+  day_dot: "."
+  months: [Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember]
   feed_title: Blog von maschinenlesbar.org
-
-links:
-  title: Woanders
-  tools_title: Tools und Plugins für Claude Code
-  tools_text: >-
-    Alle Kommandozeilen-Tools mit ihren Websites und die Skills, die Claude Code beibringen,
-    sie zu nutzen.
-  github_title: GitHub
-  github_text: Der Quellcode jedes Tools, seine Issues und seine Releases.
-  npm_title: npm
-  npm_text: "Jedes Tool als npm-Paket unter <code>@maschinenlesbar.org</code>."
-
-contact:
-  title: Kontakt
-  text: >-
-    Fragen, Ideen oder Rückmeldungen? Sie erreichen uns auf Discord: Treten Sie dem Server
-    bei und schreiben Sie uns dort.
-  link: Zum Discord-Server
 
 notfound:
   title: Seite nicht gefunden
-  text: >-
-    Unter dieser Adresse gibt es nichts. Vielleicht ist die Seite umgezogen, oder der Link
-    enthält einen Tippfehler.
-  home: Startseite von maschinenlesbar.org
-  tools: Alle Tools und ihre Websites
+  text: Unter dieser Adresse gibt es nichts.
+  home: Zur Startseite
+  tools: Alle Tools
 
 copy:
   label: Kopieren
   copied: Kopiert
-  failed: Kopieren fehlgeschlagen – bitte den Text markieren.
-
-footer:
-  feed: Atom-Feed
-  license: AGPL-3.0-or-later
+  failed: Kopieren fehlgeschlagen. Bitte markieren Sie den Text.

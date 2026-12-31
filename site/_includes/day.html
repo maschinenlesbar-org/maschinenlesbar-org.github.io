@@ -1,0 +1,3 @@
+{%- comment -%} A date in words: 8. Dezember 2026. Expects `t`. {%- endcomment -%}
+{%- assign month = include.date | date: "%-m" | minus: 1 -%}
+{{ include.date | date: "%-d" }}{{ t.blog.day_dot }} {{ t.blog.months[month] }} {{ include.date | date: "%Y" }}

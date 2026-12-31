@@ -1,0 +1,25 @@
+---
+layout: default
+---
+{%- comment -%} The list of _data/tools.json. A tool's own website shows the same entry. {%- endcomment -%}
+{%- include lang.html -%}
+<h1>{{ t.tools.title }}</h1>
+<p class="lead">{{ t.tools.lead }}</p>
+<p>{{ t.tools.documents }} <a href="{{ home | relative_url }}">{{ t.tools.search }}</a>.</p>
+{%- for group in site.data.tools %}
+<h2>{{ group[page.lang] }}</h2>
+<ul class="list two">
+  {%- for tool in group.tools %}
+  {%- assign says = tool[page.lang] %}
+  <li><h3><a href="{{ tool.repo | prepend: '/' | append: home | relative_url }}">{{ says.title }}</a></h3>
+    <p class="from"><code>{{ tool.bin }}</code> · {{ says.by }}{% if tool.access %} · {{ t.tools[tool.access.type] }}{% endif %}</p></li>
+  {%- endfor %}
+</ul>
+{%- endfor %}
+
+<h2 id="claude-code">{{ t.tools.plugins_title }}</h2>
+<p>{{ t.tools.plugins_text }}</p>
+{% include copy.html code="/plugin marketplace add maschinenlesbar-org/plugins" %}
+
+<h2 id="licence">{{ t.tools.licence_title }}</h2>
+<p>{{ t.tools.licence_text }}</p>

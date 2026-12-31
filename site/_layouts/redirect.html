@@ -1,0 +1,13 @@
+{%- comment -%}
+  An old address: leads to `to`, a path on this site. GitHub Pages has no redirects of its own.
+{%- endcomment -%}
+<!doctype html>
+<html lang="{{ page.lang }}">
+<head>
+  <meta charset="utf-8">
+  <title>maschinenlesbar.org</title>
+  <link rel="canonical" href="{{ page.to | absolute_url }}">
+  <meta http-equiv="refresh" content="0; url={{ page.to | relative_url }}">
+</head>
+<body><p><a href="{{ page.to | relative_url }}">{{ page.to | absolute_url }}</a></p></body>
+</html>

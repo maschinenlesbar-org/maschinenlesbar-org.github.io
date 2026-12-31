@@ -6,12 +6,13 @@
 //   node kit/sync.mjs --check          only report: version and edited files of each site
 //   node kit/sync.mjs --force NAME     overwrite edited copies as well
 //
-// kit/common/ goes to all sites, kit/cli/ to the websites of the command-line tools. After a
-// change here, raise kit/VERSION.
+// kit/common/ goes to all sites, kit/cli/ to the websites of the command-line tools, which also
+// get their entry from site/_data/tools.json. The search (../../search, or the folder in
+// SEARCH_DIR) gets only the stylesheet. After a change here, raise kit/VERSION.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { changedFiles, checksum } from './common/scripts/check-kit.mjs';
+import { changedFiles, checksum, checksumOf } from './common/scripts/check-kit.mjs';
 
 const kit = dirname(fileURLToPath(import.meta.url));
 const website = resolve(kit, '..');
@@ -22,86 +23,73 @@ const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const checking = flags.includes('--check');
 const force = flags.includes('--force');
 
-/** {path in the site folder: path in the kit} for one folder of the kit. */
+/** {path in the site folder: text} for one folder of the kit. */
 const filesIn = (folder) =>
   Object.fromEntries(
     readdirSync(join(kit, folder), { recursive: true, withFileTypes: true })
       .filter((entry) => entry.isFile())
       .map((entry) => join(entry.parentPath, entry.name))
-      .map((file) => [relative(join(kit, folder), file).split(sep).join('/'), file]),
+      .map((file) => [relative(join(kit, folder), file).split(sep).join('/'), readFileSync(file, 'utf8')]),
   );
 const common = filesIn('common');
 const forTools = { ...common, ...filesIn('cli') };
 
-/** Every site under the domain, from the list robots.txt is made of; the tools are in cli/. */
-const sites = () => {
-  const names = readFileSync(join(website, 'site/_data/sites.yml'), 'utf8').matchAll(/^- (\S+)$/gm);
-  const others = [...names].map(([, name]) => {
-    const isTool = name.endsWith('-cli');
-    return { name, isTool, folder: resolve(website, isTool ? '../../cli' : '..', name, 'site') };
-  });
-  return [{ name: 'website', isTool: false, folder: join(website, 'site') }, ...others];
-};
+const tools = JSON.parse(readFileSync(join(website, 'site/_data/tools.json'), 'utf8')).flatMap((group) => group.tools);
 
-/** The variables a stylesheet sets on :root, as {"light --brand": value, "dark --brand": value}. */
-const tokens = (css) => {
-  const [light, dark = ''] = css.split('@media (prefers-color-scheme: dark)');
-  const read = (part, theme) => {
-    const root = /:root\s*\{([^}]*)\}/.exec(part);
-    const pairs = root === null ? [] : [...root[1].matchAll(/(--[\w-]+):\s*([^;]*);/g)];
-    return pairs.map(([, name, value]) => [`${theme} ${name}`, value]);
-  };
-  return Object.fromEntries([...read(light, 'light'), ...read(dark, 'dark')]);
-};
-const TOKENS = 'assets/css/tokens.css';
-const sharedTokens = tokens(readFileSync(join(kit, 'common', TOKENS), 'utf8'));
-
-/** Shared colours this site has another value for. Sites before version 2 have no tokens.css. */
-const otherTokens = (folder, files) => {
-  const own = tokens(readFileSync(join(folder, 'assets/css/site.css'), 'utf8'));
-  return Object.entries(sharedTokens)
-    .filter(([name, value]) => (name in own ? own[name] !== value : !(TOKENS in files)))
-    .map(([name, value]) => `${name} should be ${value}, see tokens.css in the kit`);
-};
+/** Everything that gets files from here: {name, folder, files, group}. */
+const sites = () => [
+  { name: 'website', folder: join(website, 'site'), files: common, group: 'website' },
+  {
+    name: 'search',
+    folder: join(process.env.SEARCH_DIR ?? resolve(website, '../../search'), 'portal/static'),
+    files: { 'style.css': common['assets/css/style.css'] },
+    group: 'search',
+  },
+  ...tools.map((tool) => ({
+    name: tool.repo,
+    folder: resolve(website, '../../cli', tool.repo, 'site'),
+    files: { ...forTools, '_data/tool.json': JSON.stringify(tool, null, 2) + '\n' },
+    group: 'CLI sites',
+  })),
+];
 
 const kitFileOf = (folder) => join(folder, 'kit.json');
 const readKitFile = (folder) =>
   existsSync(kitFileOf(folder)) ? JSON.parse(readFileSync(kitFileOf(folder), 'utf8')) : null;
 
 /** What stands against leaving this site as it is. */
-const problemsOf = ({ folder, isTool }) => {
+const problemsOf = ({ folder, files }) => {
   if (!existsSync(folder)) return [`not found: ${folder}`];
   const state = readKitFile(folder);
   if (state === null) return ['has no kit.json yet'];
   const problems = changedFiles(folder, state.files).map((name) => `edited or missing: site/${name}`);
   if (state.version > version) problems.push(`has version ${state.version}, newer than the kit here`);
-  if (state.version === version && !sameFiles(state.files, isTool)) {
+  if (state.version === version && !sameFiles(state.files, files)) {
     problems.push(`the kit changed since it was copied, but kit/VERSION is still ${version}`);
   }
-  problems.push(...otherTokens(folder, state.files));
   return problems;
 };
 
-const sumsFor = (isTool) =>
+const sumsFor = (files) =>
   Object.fromEntries(
-    Object.entries(isTool ? forTools : common)
+    Object.entries(files)
       .sort(([a], [b]) => (a < b ? -1 : 1))
-      .map(([name, file]) => [name, checksum(file)]),
+      .map(([name, text]) => [name, checksumOf(text)]),
   );
-const sameFiles = (files, isTool) => {
-  const wanted = sumsFor(isTool);
-  const names = new Set([...Object.keys(files), ...Object.keys(wanted)]);
-  return [...names].every((name) => files[name] === wanted[name]);
+const sameFiles = (sums, files) => {
+  const wanted = sumsFor(files);
+  const names = new Set([...Object.keys(sums), ...Object.keys(wanted)]);
+  return [...names].every((name) => sums[name] === wanted[name]);
 };
 
 /** Copies the kit into one site. Returns what prevented it. */
-const copyTo = ({ folder, isTool }) => {
+const copyTo = ({ folder, files }) => {
   if (!existsSync(folder)) return [`not found: ${folder}`];
   const state = readKitFile(folder);
-  const wanted = sumsFor(isTool);
+  const wanted = sumsFor(files);
   if (!force) {
     if (state !== null && state.version > version) return [`has version ${state.version}, newer than the kit here`];
-    if (state !== null && state.version === version && !sameFiles(state.files, isTool)) {
+    if (state !== null && state.version === version && !sameFiles(state.files, files)) {
       return [`the kit changed, but kit/VERSION is still ${version}: raise it (or use --force for a trial)`];
     }
     // Somebody's edit would be lost: neither what the kit delivered last time nor what it delivers now.
@@ -110,9 +98,9 @@ const copyTo = ({ folder, isTool }) => {
       .filter((name) => ![state?.files[name], wanted[name]].includes(checksum(join(folder, name))));
     if (edited.length > 0) return edited.map((name) => `edited, not overwritten: site/${name}`);
   }
-  for (const [name, file] of Object.entries(isTool ? forTools : common)) {
+  for (const [name, text] of Object.entries(files)) {
     mkdirSync(dirname(join(folder, name)), { recursive: true });
-    writeFileSync(join(folder, name), readFileSync(file));
+    writeFileSync(join(folder, name), text);
   }
   for (const name of Object.keys(state?.files ?? {})) {
     if (!(name in wanted)) rmSync(join(folder, name), { force: true });
@@ -142,7 +130,7 @@ for (const site of chosen) {
   console.log(`${problems.length > 0 ? 'ERROR' : 'ok   '}  ${site.name.padEnd(34)} version ${at}${older}`);
   for (const problem of problems) console.log(`         ${problem}`);
   if (problems.length > 0) failed += 1;
-  const group = `${site.isTool ? 'CLI sites' : 'other sites'} at version ${at}`;
+  const group = `${site.group} at version ${at}`;
   counts.set(group, (counts.get(group) ?? 0) + 1);
 }
 console.log([...counts].map(([group, n]) => `${n} ${group}`).join(', ') + `; ${failed} with problems`);

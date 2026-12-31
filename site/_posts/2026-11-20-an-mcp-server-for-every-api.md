@@ -30,7 +30,7 @@ Or with nothing installed but Docker:
 claude mcp add fim-portal -- docker run -i --rm ghcr.io/maschinenlesbar-org/fim-portal-mcp:latest
 ```
 
-Every API's page in the [tool list]({{ site.plugins_url }}#mcp) has the commands for its own server, and the `MCP.md` in each repository covers other clients, the options and credentials. Where an API publishes its key, the server looks it up at the first call, as the CLI's `obtain-key` does. The two GENESIS servers need an account, and over HTTP they require a bearer token of your own.
+Every API's page in the [tool list]({{ '/tools/' | relative_url }}) has the commands for its own server, and the `MCP.md` in each repository covers other clients, the options and credentials. Where an API publishes its key, the server looks it up at the first call, as the CLI's `obtain-key` does. The two GENESIS servers need an account, and over HTTP they require a bearer token of your own.
 
 Some APIs set limits the server has to keep. The Tagesschau API allows 60 requests an hour, so its server counts them and, at the limit, says when the next one is possible instead of being blocked.
 
@@ -49,4 +49,4 @@ gh attestation verify oci://ghcr.io/maschinenlesbar-org/fim-portal-mcp:0.10.0 \
 
 The Claude Code plugins don't start a server for you: a plugin that starts a command you may not have installed would have to install it, and the plugins never install anything. The servers run where you put them.
 
-Next come the search tool over the [index]({{ '/search/' | relative_url }}) and hosted servers, so that finding a source and fetching its live data work from one endpoint.
+Next come the search tool over the [index]({{ '/' | relative_url }}) and hosted servers, so that finding a source and fetching its live data work from one endpoint.

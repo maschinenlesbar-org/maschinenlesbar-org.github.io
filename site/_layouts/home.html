@@ -2,63 +2,43 @@
 layout: default
 ---
 {%- include lang.html -%}
-{%- assign posts = site.posts | where: "lang", page.lang -%}
-{%- assign architecture = posts | where: "ref", "two-datasets-and-a-facade" | first -%}
-{%- assign search = site.pages | where: "ref", "search" | where: "lang", page.lang | first -%}
-{%- assign tools = site.pages | where: "ref", "tools" | where: "lang", page.lang | first -%}
-<section class="hero flow">
-  <p class="eyebrow">{{ t.hero.eyebrow }}</p>
-  <h1>{{ t.hero.title }}</h1>
-  <p class="intro">{{ t.hero.intro }}</p>
-  <p class="lead">{{ t.hero.lead }}</p>
-</section>
+{%- assign s = t.start -%}
+<h1>{{ s.title }}</h1>
+<p class="lead">{{ s.lead }}</p>
+<form class="search" role="search" action="{{ site.data.shell.search_url }}search">
+  <div class="words"><input type="search" name="q" maxlength="300" required aria-label="{{ s.words }}" placeholder="{{ s.words }}"><button>{{ s.search }}</button></div>
+</form>
+<p class="muted">{{ s.access }} <a href="{{ site.data.shell.search_url }}login">{{ s.login }}</a> {{ s.or }} <a href="{{ site.data.shell.search_url }}invite">{{ s.invite }}</a></p>
 
-<section id="system" class="flow">
-  <h2>{{ t.halves.title }}</h2>
-  <ul role="list" class="cards auto-grid gap">
-    {% include card.html eyebrow=t.halves.search_question title=t.halves.search_title text=t.halves.search_text href=search.url status="invited" %}
-    {% include card.html eyebrow=t.halves.tools_question title=t.halves.cli_title text=t.halves.cli_text href=tools.url status="available" %}
-    {% include card.html eyebrow=t.halves.tools_question title=t.halves.mcp_title text=t.halves.mcp_text href=tools.url status="available" %}
-  </ul>
-  <p>{{ t.halves.handoff }}</p>
-  {%- if architecture %}
-  <p><a href="{{ architecture.url | relative_url }}">{{ t.halves.more }}: {{ architecture.title | escape }} →</a></p>
-  {%- endif %}
-</section>
+<h2>{{ s.example }}</h2>
+<ul class="list">
+  {%- for hit in site.data.example %}
+  <li><h3><a href="{{ hit.url }}" rel="noopener" lang="de">{{ hit.title }}</a></h3>
+    <p class="from"><b>{{ hit.site }}</b> · {{ hit[page.lang] }}</p>
+    <p lang="de">{{ hit.text }}</p></li>
+  {%- endfor %}
+</ul>
 
-<section id="surfaces" class="flow">
-  <h2>{{ t.surfaces.title }}</h2>
-  <ul role="list" class="cards auto-grid gap">
-    {% include card.html title=t.surfaces.web_title text=t.surfaces.web_text href=site.data.shell.search_url status="invited" %}
-    {% include card.html title=t.surfaces.cli_title text=t.surfaces.cli_text href=plugins_home status="available" %}
-    {%- assign plugins_mcp = plugins_home | append: '#mcp' %}
-    {% include card.html title=t.surfaces.mcp_title text=t.surfaces.mcp_text href=plugins_mcp status="available" %}
-  </ul>
-</section>
+<h2>{{ s.sources_title }}</h2>
+<dl class="facts">
+  {%- for fact in s.sources %}
+  <div><dt>{{ fact[0] }}</dt><dd>{{ fact[1] }}</dd></div>
+  {%- endfor %}
+</dl>
+<p>{{ s.sources_text }}</p>
 
-<section id="blog" class="flow">
-  <h2>{{ t.blog.latest }}</h2>
-  {%- if posts.size > 0 %}
-  {% include post-list.html posts=posts limit=5 %}
-  <p><a href="{{ blog_home | relative_url }}">{{ t.blog.all }} →</a></p>
-  {%- else %}
-  <p>{{ t.blog.empty }}</p>
-  {%- endif %}
-</section>
+<h2 id="mcp">{{ s.mcp_title }}</h2>
+<p>{{ s.mcp_text }}</p>
+{%- assign mcp = site.data.shell.search_url | append: 'mcp' %}
+{% include copy.html code=mcp %}
 
-<section id="links" class="flow">
-  <h2>{{ t.links.title }}</h2>
-  <ul role="list" class="cards auto-grid gap">
-    {% include card.html title=t.links.tools_title text=t.links.tools_text href=plugins_home %}
-    {%- capture github %}https://github.com/{{ site.org }}{% endcapture %}
-    {% include card.html title=t.links.github_title text=t.links.github_text href=github %}
-    {%- capture npm %}https://www.npmjs.com/org/{{ site.npm_scope }}{% endcapture %}
-    {% include card.html title=t.links.npm_title text=t.links.npm_text href=npm %}
-  </ul>
-</section>
+<h2 id="price">{{ s.price_title }}</h2>
+<p>{{ s.price_text }}</p>
+<p>{{ s.price_now }} <a href="{{ site.discord_url }}">{{ s.price_ask }}</a>.</p>
 
-<section id="contact" class="flow">
-  <h2>{{ t.contact.title }}</h2>
-  <p>{{ t.contact.text }}</p>
-  <p><a href="{{ site.discord_url }}">{{ t.contact.link }} →</a></p>
-</section>
+<h2>{{ s.tools_title }}</h2>
+<p>{{ s.tools_text }}</p>
+<p><a href="{{ home | append: 'tools/' | relative_url }}">{{ s.tools_all }}</a></p>
+
+<h2 id="contact">{{ s.contact_title }}</h2>
+<p>{{ s.contact_text }} <a href="{{ site.discord_url }}">Discord</a>.</p>

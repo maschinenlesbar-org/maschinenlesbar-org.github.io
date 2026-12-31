@@ -1,0 +1,611 @@
+[
+  {
+    "de": "Parlament und Politik",
+    "en": "Parliament and politics",
+    "tools": [
+      {
+        "repo": "dip-bundestag-cli",
+        "bin": "dip",
+        "example": "dip vorgang list --filter f.titel=Klimaschutz",
+        "access": {
+          "type": "key",
+          "env": "DIP_API_KEY"
+        },
+        "documents": "bundestag.de",
+        "de": {
+          "title": "Drucksachen, Protokolle und Gesetzgebungsverfahren",
+          "by": "Bundestag",
+          "text": "`dip` sucht im Informationssystem des Bundestages (DIP) nach Vorgängen, Drucksachen, Plenarprotokollen, Aktivitäten und Personen. Drucksachen und Protokolle gibt es auch im Volltext."
+        },
+        "en": {
+          "title": "Printed papers, minutes and legislation",
+          "by": "Bundestag",
+          "text": "`dip` searches the information system of the Bundestag (DIP) for procedures, printed papers, plenary minutes, activities and people. Papers and minutes are also available in full text."
+        }
+      },
+      {
+        "repo": "bundesrat-cli",
+        "bin": "bundesrat",
+        "example": "bundesrat members --state Bayern",
+        "documents": "bundesrat.de",
+        "de": {
+          "title": "Tagesordnungen, Drucksachen und Mitglieder",
+          "by": "Bundesrat",
+          "text": "`bundesrat` zeigt die Tagesordnung der aktuellen Plenarsitzung mit ihren Drucksachen, die Mitglieder und die Termine der Ausschüsse. Die Daten sind dieselben wie in der App des Bundesrates."
+        },
+        "en": {
+          "title": "Agendas, printed papers and members",
+          "by": "Bundesrat",
+          "text": "`bundesrat` shows the agenda of the current plenary session with its printed papers, the members and the dates of the committees. The data is the same as in the Bundesrat's app."
+        }
+      },
+      {
+        "repo": "lobbyregister-cli",
+        "bin": "lobbyregister",
+        "example": "lobbyregister search Energie",
+        "documents": "lobbyregister.bundestag.de",
+        "de": {
+          "title": "Wer beim Bundestag Lobbyarbeit macht",
+          "by": "Bundestag",
+          "text": "`lobbyregister` sucht im Lobbyregister des Bundestages nach eingetragenen Personen und Organisationen und zählt die Treffer."
+        },
+        "en": {
+          "title": "Who lobbies the Bundestag",
+          "by": "Bundestag",
+          "text": "`lobbyregister` searches the Bundestag's lobby register for the people and organisations listed there and counts the results."
+        }
+      },
+      {
+        "repo": "bundeswahlleiterin-cli",
+        "bin": "bundeswahl",
+        "example": "bundeswahl results --area-type Bund --vote 2 --party SPD",
+        "documents": "bundeswahlleiterin.de",
+        "de": {
+          "title": "Ergebnis der Bundestagswahl 2025",
+          "by": "Bundeswahlleiterin",
+          "text": "`bundeswahl` liefert die amtlichen Erst- und Zweitstimmen für Bund, Länder und alle 299 Wahlkreise, dazu die Parteien und Strukturdaten der Wahlkreise."
+        },
+        "en": {
+          "title": "Results of the 2025 federal election",
+          "by": "Federal Returning Officer",
+          "text": "`bundeswahl` returns the official first and second votes for the country, the states and all 299 constituencies, plus the parties and structural data for each constituency."
+        }
+      },
+      {
+        "repo": "oparl-cli",
+        "bin": "oparl",
+        "example": "oparl endpoints --search köln",
+        "de": {
+          "title": "Sitzungen und Vorlagen aus Gemeinderäten",
+          "by": "Kommunen mit OParl",
+          "text": "`oparl` liest Sitzungen, Tagesordnungen, Vorlagen, Gremien und Mitglieder aus Ratsinformationssystemen, die den Standard OParl unterstützen. Die Adresse einer Kommune finden Sie mit `oparl endpoints`."
+        },
+        "en": {
+          "title": "Meetings and papers of municipal councils",
+          "by": "Municipalities with OParl",
+          "text": "`oparl` reads meetings, agendas, papers, committees and members from council information systems that support the OParl standard. `oparl endpoints` finds the address of a municipality."
+        }
+      },
+      {
+        "repo": "openka-cli",
+        "bin": "ka",
+        "example": "ka sync --source berlin --since 2026-01-01 --limit 5",
+        "documents": "bundestag.de",
+        "de": {
+          "title": "Kleine Anfragen aus Bundestag und Landtagen",
+          "by": "17 Parlamente",
+          "text": "`ka` holt Anfragen dort, wo das jeweilige Parlament sie veröffentlicht, liest Frage und Antwort aus dem PDF und speichert beides in einem einheitlichen Format. Was es nicht sicher lesen kann, lässt es leer und kennzeichnet es."
+        },
+        "en": {
+          "title": "Written questions from the Bundestag and the state parliaments",
+          "by": "17 parliaments",
+          "text": "`ka` fetches questions from where each parliament publishes them, reads question and answer from the PDF and stores both in one format. What it cannot read reliably it leaves empty and marks."
+        }
+      }
+    ]
+  },
+  {
+    "de": "Statistik und Geld",
+    "en": "Statistics and money",
+    "tools": [
+      {
+        "repo": "bundeshaushalt-cli",
+        "bin": "bundeshaushalt",
+        "example": "bundeshaushalt expenses 2024",
+        "documents": "bundesfinanzministerium.de",
+        "de": {
+          "title": "Einnahmen und Ausgaben des Bundes",
+          "by": "Bundesfinanzministerium",
+          "text": "`bundeshaushalt` zeigt die Einnahmen und Ausgaben des Bundes je Jahr bis zum einzelnen Haushaltstitel und vergleicht Soll und Ist."
+        },
+        "en": {
+          "title": "Income and spending of the federal government",
+          "by": "Federal Ministry of Finance",
+          "text": "`bundeshaushalt` shows the income and spending of the federal government for each year, down to the single budget item, and compares planned and actual figures."
+        }
+      },
+      {
+        "repo": "destatis-genesis-cli",
+        "bin": "destatis",
+        "example": "destatis data table 12411-0001 --start-year 2020",
+        "access": {
+          "type": "account",
+          "token": "DESTATIS_API_TOKEN",
+          "user": "DESTATIS_USERNAME",
+          "password": "DESTATIS_PASSWORD"
+        },
+        "documents": "destatis.de",
+        "de": {
+          "title": "Tabellen der amtlichen Statistik",
+          "by": "Statistisches Bundesamt",
+          "text": "`destatis` sucht Tabellen in der Datenbank GENESIS-Online des Statistischen Bundesamtes, beschreibt sie und lädt ihre Werte herunter."
+        },
+        "en": {
+          "title": "Tables of official statistics",
+          "by": "Federal Statistical Office",
+          "text": "`destatis` finds tables in GENESIS-Online, the database of the Federal Statistical Office, describes them and downloads their values."
+        }
+      },
+      {
+        "repo": "regionalstatistik-cli",
+        "bin": "regstat",
+        "example": "regstat data table 12411-01-01-4 --region-key 08221 --start-year 2020",
+        "access": {
+          "type": "account",
+          "token": "REGIONALSTATISTIK_API_TOKEN",
+          "user": "REGIONALSTATISTIK_USERNAME",
+          "password": "REGIONALSTATISTIK_PASSWORD"
+        },
+        "documents": "statistikportal.de",
+        "de": {
+          "title": "Statistik nach Kreisen und Gemeinden",
+          "by": "Statistische Ämter",
+          "text": "`regstat` sucht Tabellen in der Regionaldatenbank Deutschland und lädt die Werte für Regierungsbezirke, Kreise und Gemeinden herunter: Bevölkerung, Beschäftigung, Wahlen, Flächennutzung und mehr."
+        },
+        "en": {
+          "title": "Statistics by district and municipality",
+          "by": "Statistical offices",
+          "text": "`regstat` finds tables in the Regionaldatenbank Deutschland and downloads the values for administrative regions, districts and municipalities: population, employment, elections, land use and more."
+        }
+      },
+      {
+        "repo": "regionalatlas-cli",
+        "bin": "regionalatlas",
+        "example": "regionalatlas indicators --search bevölkerung",
+        "documents": "statistikportal.de",
+        "de": {
+          "title": "Kennzahlen der Regionen",
+          "by": "Statistische Ämter",
+          "text": "`regionalatlas` liefert die Kennzahlen des Regionalatlas Deutschland für Länder, Regierungsbezirke, Kreise und Gemeinden."
+        },
+        "en": {
+          "title": "Indicators for the regions",
+          "by": "Statistical offices",
+          "text": "`regionalatlas` returns the indicators of the Regionalatlas Deutschland for states, administrative regions, districts and municipalities."
+        }
+      }
+    ]
+  },
+  {
+    "de": "Wetter, Wasser und Umwelt",
+    "en": "Weather, water and environment",
+    "tools": [
+      {
+        "repo": "dwd-cli",
+        "bin": "dwd",
+        "example": "dwd warnings nowcast",
+        "documents": "dwd.de",
+        "de": {
+          "title": "Wetterwarnungen und Vorhersagen",
+          "by": "Deutscher Wetterdienst",
+          "text": "`dwd` ruft amtliche Warnungen, Vorhersagen für einzelne Stationen und Wettermeldungen von Nutzern ab. Die Daten kommen aus der Schnittstelle der Warnwetter-App."
+        },
+        "en": {
+          "title": "Weather warnings and forecasts",
+          "by": "German Weather Service",
+          "text": "`dwd` returns official warnings, forecasts for single stations and weather reports by users. The data comes from the interface of the Warnwetter app."
+        }
+      },
+      {
+        "repo": "pegel-online-cli",
+        "bin": "pegel",
+        "example": "pegel waters",
+        "documents": "wsv.de",
+        "de": {
+          "title": "Wasserstände der Bundeswasserstraßen",
+          "by": "Wasserstraßenverwaltung",
+          "text": "`pegel` findet Messstellen an Flüssen, Kanälen und Küsten und zeigt aktuelle Wasserstände und Messreihen. Die Daten kommen von PEGELONLINE."
+        },
+        "en": {
+          "title": "Water levels of the federal waterways",
+          "by": "Waterways administration",
+          "text": "`pegel` finds gauges on rivers, canals and coasts and shows current water levels and series of measurements. The data comes from PEGELONLINE."
+        }
+      },
+      {
+        "repo": "hochwasserzentralen-cli",
+        "bin": "hochwasser",
+        "example": "hochwasser alerts",
+        "de": {
+          "title": "Hochwasserwarnungen",
+          "by": "Hochwasserzentralen der Länder",
+          "text": "`hochwasser` zeigt die amtlichen Hochwasserwarnungen und die Lage an rund 1.600 Pegeln. Die Daten kommen aus dem gemeinsamen Hochwasserportal der Länder."
+        },
+        "en": {
+          "title": "Flood warnings",
+          "by": "Flood centres of the states",
+          "text": "`hochwasser` shows the official flood warnings and the situation at about 1,600 gauges. The data comes from the joint flood portal of the states."
+        }
+      },
+      {
+        "repo": "luftqualitaet-cli",
+        "bin": "luftqualitaet",
+        "example": "luftqualitaet components --lang de --index code",
+        "documents": "umweltbundesamt.de",
+        "de": {
+          "title": "Messwerte der Luftqualität",
+          "by": "Umweltbundesamt",
+          "text": "`luftqualitaet` ruft die Schadstoffwerte der Messstationen ab, stündlich oder täglich, dazu den Luftqualitätsindex, Jahreswerte und Überschreitungen der Grenzwerte."
+        },
+        "en": {
+          "title": "Air quality measurements",
+          "by": "German Environment Agency",
+          "text": "`luftqualitaet` returns the pollutant levels of the measuring stations, hourly or daily, plus the air quality index, annual values and cases where limits were exceeded."
+        }
+      },
+      {
+        "repo": "mudab-cli",
+        "bin": "mudab",
+        "example": "mudab stations --count 5",
+        "documents": "bafg.de",
+        "de": {
+          "title": "Messdaten aus Nord- und Ostsee",
+          "by": "Meeresumweltdatenbank",
+          "text": "`mudab` liefert Messstellen und Messwerte aus der Überwachung von Nord- und Ostsee, dazu die Schadstoffe, die Flüsse ins Meer tragen."
+        },
+        "en": {
+          "title": "Measurements from the North Sea and the Baltic Sea",
+          "by": "Marine environment database",
+          "text": "`mudab` returns stations and measurements from the monitoring of the North Sea and the Baltic Sea, plus the pollutants that rivers carry into the sea."
+        }
+      },
+      {
+        "repo": "strahlenschutz-cli",
+        "bin": "strahlenschutz",
+        "example": "strahlenschutz latest --max 5",
+        "documents": "bfs.de",
+        "de": {
+          "title": "Radioaktivität in der Umgebung",
+          "by": "Bundesamt für Strahlenschutz",
+          "text": "`strahlenschutz` liefert die Werte der rund 1.700 Messstellen für die Strahlung in der Umgebung (Gamma-Ortsdosisleistung), aktuell oder als Zeitreihe."
+        },
+        "en": {
+          "title": "Radioactivity in the environment",
+          "by": "Federal Office for Radiation Protection",
+          "text": "`strahlenschutz` returns the values of the roughly 1,700 stations that measure radiation in the environment (ambient gamma dose rate), current or as a time series."
+        }
+      }
+    ]
+  },
+  {
+    "de": "Warnungen",
+    "en": "Warnings",
+    "tools": [
+      {
+        "repo": "nina-warnungen-cli",
+        "bin": "nina",
+        "example": "nina map-data dwd",
+        "documents": "bbk.bund.de",
+        "de": {
+          "title": "Warnungen des Bevölkerungsschutzes",
+          "by": "Warn-App NINA",
+          "text": "`nina` ruft die aktuellen Warnungen ab, die auch in der Warn-App NINA stehen, für ganz Deutschland oder für einen Kreis."
+        },
+        "en": {
+          "title": "Civil protection warnings",
+          "by": "NINA warning app",
+          "text": "`nina` returns the current warnings that also appear in the NINA warning app, for all of Germany or for one district."
+        }
+      },
+      {
+        "repo": "lebensmittelwarnung-cli",
+        "bin": "lebensmittel",
+        "example": "lebensmittel warnings --limit 5",
+        "documents": "lebensmittelwarnung.de",
+        "de": {
+          "title": "Rückrufe von Lebensmitteln und Produkten",
+          "by": "Bund und Länder",
+          "text": "`lebensmittel` zeigt die aktuellen Rückrufe von lebensmittelwarnung.de für Lebensmittel, Kosmetik und Verbraucherprodukte, auf Wunsch nur für ein Bundesland oder eine Produktart."
+        },
+        "en": {
+          "title": "Recalls of food and products",
+          "by": "Federal and state authorities",
+          "text": "`lebensmittel` shows the current recalls from lebensmittelwarnung.de for food, cosmetics and consumer products, optionally for one state or one type of product."
+        }
+      },
+      {
+        "repo": "reisewarnungen-cli",
+        "bin": "reisewarnungen",
+        "example": "reisewarnungen countries",
+        "documents": "auswaertiges-amt.de",
+        "de": {
+          "title": "Reise- und Sicherheitshinweise",
+          "by": "Auswärtiges Amt",
+          "text": "`reisewarnungen` listet alle Länder auf, zeigt, für welche es eine Warnung gibt, und gibt den vollständigen Text aus."
+        },
+        "en": {
+          "title": "Travel and safety advice",
+          "by": "Federal Foreign Office",
+          "text": "`reisewarnungen` lists all countries, shows which ones have a warning and returns the full text."
+        }
+      }
+    ]
+  },
+  {
+    "de": "Energie und Verkehr",
+    "en": "Energy and transport",
+    "tools": [
+      {
+        "repo": "smard-cli",
+        "bin": "smard",
+        "example": "smard latest 410 DE week",
+        "documents": "bundesnetzagentur.de",
+        "de": {
+          "title": "Stromerzeugung und Strompreise",
+          "by": "Bundesnetzagentur",
+          "text": "`smard` ruft Erzeugung, Verbrauch und Großhandelspreise von Strom als Zeitreihen ab. Die Daten kommen vom Portal SMARD."
+        },
+        "en": {
+          "title": "Electricity generation and prices",
+          "by": "Federal Network Agency",
+          "text": "`smard` returns generation, consumption and wholesale prices of electricity as time series. The data comes from the SMARD portal."
+        }
+      },
+      {
+        "repo": "marktstammdatenregister-cli",
+        "bin": "mastr",
+        "example": "mastr stromerzeugung --page-size 5",
+        "documents": "bundesnetzagentur.de",
+        "de": {
+          "title": "Solaranlagen, Windräder und Speicher",
+          "by": "Bundesnetzagentur",
+          "text": "`mastr` sucht im Marktstammdatenregister. Dort sind rund 10 Millionen Anlagen des Strom- und Gasmarkts eingetragen."
+        },
+        "en": {
+          "title": "Solar systems, wind turbines and storage",
+          "by": "Federal Network Agency",
+          "text": "`mastr` searches the Marktstammdatenregister, where about 10 million units of the electricity and gas market are registered."
+        }
+      },
+      {
+        "repo": "ladesaeulenregister-cli",
+        "bin": "ladesaeulen",
+        "example": "ladesaeulen stations --near 52.52,13.405 --radius 1 --count",
+        "documents": "bundesnetzagentur.de",
+        "de": {
+          "title": "Öffentliche Ladesäulen",
+          "by": "Bundesnetzagentur",
+          "text": "`ladesaeulen` sucht im Ladesäulenregister nach Ort, Bundesland, Art oder Umkreis. Im Oktober 2026 waren dort rund 117.600 Ladeeinrichtungen eingetragen."
+        },
+        "en": {
+          "title": "Public charging stations",
+          "by": "Federal Network Agency",
+          "text": "`ladesaeulen` searches the register of charging stations by place, state, type or distance. In October 2026 it listed about 117,600 stations."
+        }
+      },
+      {
+        "repo": "autobahn-cli",
+        "bin": "autobahn",
+        "example": "autobahn roads",
+        "de": {
+          "title": "Baustellen, Staus und Sperrungen",
+          "by": "Autobahn GmbH",
+          "text": "`autobahn` zeigt für jede Autobahn Baustellen, Verkehrsmeldungen, Sperrungen, Rastplätze, Webcams und Ladesäulen."
+        },
+        "en": {
+          "title": "Roadworks, traffic jams and closures",
+          "by": "Autobahn GmbH",
+          "text": "`autobahn` shows roadworks, traffic reports, closures, rest areas, webcams and charging stations for each motorway."
+        }
+      }
+    ]
+  },
+  {
+    "de": "Arbeit und Ausbildung",
+    "en": "Jobs and training",
+    "tools": [
+      {
+        "repo": "jobsuche-cli",
+        "bin": "jobsuche",
+        "example": "jobsuche search --was Informatiker --wo Berlin --size 10",
+        "access": {
+          "type": "key",
+          "env": "JOBSUCHE_API_KEY"
+        },
+        "documents": "arbeitsagentur.de",
+        "de": {
+          "title": "Stellenangebote",
+          "by": "Bundesagentur für Arbeit",
+          "text": "`jobsuche` sucht Stellenangebote der Bundesagentur für Arbeit nach Stichwort, Ort, Umkreis oder Arbeitgeber und zeigt das vollständige Angebot."
+        },
+        "en": {
+          "title": "Job offers",
+          "by": "Federal Employment Agency",
+          "text": "`jobsuche` searches the job offers of the Federal Employment Agency by keyword, place, distance or employer and shows the full offer."
+        }
+      },
+      {
+        "repo": "ausbildungssuche-cli",
+        "bin": "ausbildungssuche",
+        "example": "ausbildungssuche search --orte \"Köln_6.957_50.938\" --uk 25 --size 10",
+        "access": {
+          "type": "key",
+          "env": "AUSBILDUNGSSUCHE_API_KEY"
+        },
+        "documents": "arbeitsagentur.de",
+        "de": {
+          "title": "Angebote für die Berufsausbildung",
+          "by": "Bundesagentur für Arbeit",
+          "text": "`ausbildungssuche` sucht Angebote für die Berufsausbildung nach Stichwort, Ort, Beruf oder Region und zeigt das vollständige Angebot."
+        },
+        "en": {
+          "title": "Vocational training offers",
+          "by": "Federal Employment Agency",
+          "text": "`ausbildungssuche` searches vocational training offers by keyword, place, occupation or region and shows the full offer."
+        }
+      },
+      {
+        "repo": "entgeltatlas-cli",
+        "bin": "entgeltatlas",
+        "example": "entgeltatlas entgelte 84304",
+        "access": {
+          "type": "key",
+          "env": "ENTGELTATLAS_API_KEY"
+        },
+        "documents": "arbeitsagentur.de",
+        "de": {
+          "title": "Gehälter nach Beruf und Region",
+          "by": "Bundesagentur für Arbeit",
+          "text": "`entgeltatlas` zeigt das mittlere Bruttomonatsentgelt eines Berufs nach Anforderungsniveau, Region, Geschlecht, Alter und Branche."
+        },
+        "en": {
+          "title": "Salaries by occupation and region",
+          "by": "Federal Employment Agency",
+          "text": "`entgeltatlas` shows the median gross monthly salary of an occupation by skill level, region, gender, age and industry."
+        }
+      }
+    ]
+  },
+  {
+    "de": "Verwaltung und offene Daten",
+    "en": "Administration and open data",
+    "tools": [
+      {
+        "repo": "govdata-cli",
+        "bin": "govdata",
+        "example": "govdata search Haushalt --rows 5",
+        "de": {
+          "title": "Offene Datensätze von Bund, Ländern und Kommunen",
+          "by": "GovData",
+          "text": "`govdata` sucht Datensätze im Datenportal GovData und zeigt ihre Beschreibung und die Adressen der Dateien."
+        },
+        "en": {
+          "title": "Open datasets of federal, state and local government",
+          "by": "GovData",
+          "text": "`govdata` finds datasets in the GovData portal and shows their description and the addresses of the files."
+        }
+      },
+      {
+        "repo": "ckan-cli",
+        "bin": "ckan",
+        "example": "ckan search elbe --rows 5",
+        "de": {
+          "title": "18 weitere Portale für offene Daten",
+          "by": "Länder und Städte",
+          "text": "`ckan` durchsucht Datenportale, die mit der Software CKAN laufen. 18 deutsche Portale kennt es mit Namen, jedes andere geben Sie mit `--base-url` an."
+        },
+        "en": {
+          "title": "18 more open data portals",
+          "by": "States and cities",
+          "text": "`ckan` searches data portals that run on the CKAN software. It knows 18 German portals by name; `--base-url` selects any other."
+        }
+      },
+      {
+        "repo": "fit-connect-cli",
+        "bin": "fit-connect",
+        "example": "fit-connect areas Hanau",
+        "de": {
+          "title": "Welche Behörde wofür zuständig ist",
+          "by": "FITKO",
+          "text": "`fit-connect` findet die Behörde, die an einem Ort für eine Verwaltungsleistung zuständig ist. Es kennt nur Behörden, die bei FIT-Connect eingetragen sind."
+        },
+        "en": {
+          "title": "Which authority is responsible for what",
+          "by": "FITKO",
+          "text": "`fit-connect` finds the authority that is responsible for a public service in a place. It only knows authorities registered with FIT-Connect."
+        }
+      },
+      {
+        "repo": "fim-portal-cli",
+        "bin": "fim-portal",
+        "example": "fim-portal schemas search --fts-query \"Geburt\" --is-latest --limit 5",
+        "de": {
+          "title": "Leistungen und Formulare der Verwaltung",
+          "by": "FIM-Portal",
+          "text": "`fim-portal` sucht die amtlichen Beschreibungen von Verwaltungsleistungen, Formularen und Abläufen und lädt sie als JSON, XML oder PDF herunter."
+        },
+        "en": {
+          "title": "Services and forms of the administration",
+          "by": "FIM-Portal",
+          "text": "`fim-portal` finds the official descriptions of public services, forms and procedures and downloads them as JSON, XML or PDF."
+        }
+      },
+      {
+        "repo": "deutsche-digitale-bibliothek-cli",
+        "bin": "ddb",
+        "example": "ddb search Goethe",
+        "de": {
+          "title": "Bestände aus Archiven, Bibliotheken und Museen",
+          "by": "Deutsche Digitale Bibliothek",
+          "text": "`ddb` durchsucht die Deutsche Digitale Bibliothek mit Millionen Objekten aus Archiven, Bibliotheken, Museen und Forschungseinrichtungen."
+        },
+        "en": {
+          "title": "Holdings of archives, libraries and museums",
+          "by": "Deutsche Digitale Bibliothek",
+          "text": "`ddb` searches the Deutsche Digitale Bibliothek with millions of objects from archives, libraries, museums and research institutions."
+        }
+      }
+    ]
+  },
+  {
+    "de": "Nicht vom Staat",
+    "en": "Not run by the state",
+    "tools": [
+      {
+        "repo": "abgeordnetenwatch-cli",
+        "bin": "abgeordnetenwatch",
+        "example": "abgeordnetenwatch get parties 2 --data-only",
+        "de": {
+          "title": "Abstimmungen und Nebeneinkünfte von Abgeordneten",
+          "by": "abgeordnetenwatch.de",
+          "text": "`abgeordnetenwatch` ruft Abgeordnete, Mandate, Ausschüsse, Abstimmungen und offengelegte Nebentätigkeiten von abgeordnetenwatch.de ab."
+        },
+        "en": {
+          "title": "Votes and side income of members of parliament",
+          "by": "abgeordnetenwatch.de",
+          "text": "`abgeordnetenwatch` returns members of parliament, mandates, committees, votes and disclosed side jobs from abgeordnetenwatch.de."
+        }
+      },
+      {
+        "repo": "fragdenstaat-cli",
+        "bin": "fragdenstaat",
+        "example": "fragdenstaat request search --q \"Videoüberwachung\" --limit 5",
+        "de": {
+          "title": "Anfragen nach dem Informationsfreiheitsgesetz",
+          "by": "FragDenStaat",
+          "text": "`fragdenstaat` sucht Anfragen, die Menschen über FragDenStaat an Behörden gestellt haben, und zeigt den Schriftwechsel."
+        },
+        "en": {
+          "title": "Freedom of information requests",
+          "by": "FragDenStaat",
+          "text": "`fragdenstaat` finds requests that people sent to authorities through FragDenStaat and shows the correspondence."
+        }
+      },
+      {
+        "repo": "tagesschau-cli",
+        "bin": "tagesschau",
+        "example": "tagesschau homepage",
+        "de": {
+          "title": "Nachrichten",
+          "by": "tagesschau.de",
+          "text": "`tagesschau` liest die Startseite und die Meldungen von tagesschau.de nach Thema oder Bundesland und sucht darin."
+        },
+        "en": {
+          "title": "News",
+          "by": "tagesschau.de",
+          "text": "`tagesschau` reads the front page and the news of tagesschau.de by topic or state and searches them."
+        }
+      }
+    ]
+  }
+]

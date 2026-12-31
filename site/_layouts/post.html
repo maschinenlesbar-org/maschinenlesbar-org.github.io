@@ -2,14 +2,9 @@
 layout: default
 ---
 {%- include lang.html -%}
-<article class="post flow">
-  <header class="flow">
-    <p class="eyebrow"><a href="{{ blog_home | relative_url }}">{{ t.blog.title }}</a></p>
-    <h1>{{ page.title | escape }}</h1>
-    <p class="meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: t.blog.date_format }}</time></p>
-  </header>
-  <div class="post-body flow">
-    {{ content }}
-  </div>
-  <p><a href="{{ blog_home | relative_url }}">← {{ t.blog.back }}</a></p>
+<article class="text">
+  <h1>{{ page.title | escape }}</h1>
+  <p class="from"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% include day.html date=page.date %}</time></p>
+  {{ content }}
 </article>
+<p><a href="{{ blog_home | relative_url }}">{{ t.blog.back }}</a></p>

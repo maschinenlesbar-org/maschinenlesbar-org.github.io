@@ -13,7 +13,7 @@ What came out is a [wiki](https://github.com/maschinenlesbar-org/10h-rule), an a
 
 ## The tools
 
-Four plugins from the [marketplace]({{ site.plugins_url }}), enabled in the research repo's `.claude/settings.json`, and no others:
+Four plugins from the [marketplace]({{ '/tools/' | relative_url }}), enabled in the research repo's `.claude/settings.json`, and no others:
 
 - `dip`, from [dip-bundestag-cli](https://maschinenlesbar.org/dip-bundestag-cli/): Drucksachen, Plenarprotokolle, Vorgänge, persons and their activities. The workhorse. It indexes the Bundesrat's Drucksachen too, so the Bundesrat bills came through it.
 - `abgeordnetenwatch`: mandates, Fraktionen, committees and votes, for the Bundestag and the Landtage.

@@ -13,7 +13,7 @@ Herausgekommen sind ein [Wiki](https://github.com/maschinenlesbar-org/10h-rule),
 
 ## Die Werkzeuge
 
-Vier Plugins aus dem [Marktplatz]({{ site.plugins_url }}), freigeschaltet in der `.claude/settings.json` des Recherche-Repos, und keine weiteren:
+Vier Plugins aus dem [Marktplatz]({{ '/de/tools/' | relative_url }}), freigeschaltet in der `.claude/settings.json` des Recherche-Repos, und keine weiteren:
 
 - `dip` aus der [dip-bundestag-cli](https://maschinenlesbar.org/dip-bundestag-cli/): Drucksachen, Plenarprotokolle, Vorgänge, Personen und ihre Aktivitäten. Das Arbeitspferd. DIP erfasst auch die Drucksachen des Bundesrats, also kamen die Bundesratsinitiativen darüber.
 - `abgeordnetenwatch`: Mandate, Fraktionen, Ausschüsse und Abstimmungen, für den Bundestag und die Landtage.

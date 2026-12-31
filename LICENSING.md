@@ -19,7 +19,7 @@ Each tool listed on the site lives in its own repository and carries its own `LI
 not covered by that licence — each API's terms are documented in `DATA_LICENSE.md` in the
 tool's repository.
 
-The site's build tooling (Jekyll, banira, Fylgja) is used at build time only and is not part
+The site's build tooling (Jekyll, banira) is used at build time only and is not part
 of this repository.
 
 ---

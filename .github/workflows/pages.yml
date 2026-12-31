@@ -3,7 +3,7 @@ name: Pages
 # Builds the maschinenlesbar.org website (home, content pages and blog) from site/ with
 # Jekyll and deploys it to GitHub Pages at the organisation root
 # (https://maschinenlesbar.org/). The banira components are smoke-tested,
-# linted and compiled, and Fylgja's stylesheets are vendored from npm. Nothing is
+# linted and compiled. Nothing is
 # committed: the site is assembled here and published as a Pages artifact.
 #
 # One-time repo setting: Settings -> Pages -> Build and deployment -> Source ->
@@ -66,7 +66,7 @@ jobs:
       - name: Test the script that copies the shared files
         run: node --test ../kit/sync.test.mjs
 
-      - name: Build assets (Fylgja CSS, banira components)
+      - name: Build assets
         run: npm run build:assets
 
       - name: Build site

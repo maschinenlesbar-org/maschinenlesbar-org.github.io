@@ -1,25 +1,17 @@
 {%- comment -%}
-  The footer of every website. The first row is the same everywhere; `own` holds the <li>
-  elements of the second, about this site: repository, npm, licence. `note` is an optional
-  sentence below.
+  The footer of every website, with the language switch. Reads `alternates`, the page in all
+  languages, from the layout.
 {%- endcomment -%}
 {%- include shell.html -%}
-<footer class="site-footer">
-    <div class="container">
-      <nav aria-label="{{ shell.family }}">
-        <ul role="list">
-          <li><a href="{{ site.data.shell.search_url }}"{% unless page.lang == 'de' %} hreflang="de"{% endunless %}>{{ shell.search }}</a></li>
-          <li><a href="{{ family_tools }}">{{ shell.tools }}</a></li>
-          <li><a href="{{ family }}open-source/">{{ shell.open_source }}</a></li>
-          <li><a href="{{ family }}blog/">{{ shell.blog }}</a></li>
-          <li><a href="{{ family }}#contact">{{ shell.contact }}</a></li>
-        </ul>
-      </nav>
-      <ul role="list">
-        {{ include.own | strip }}
-      </ul>
-      {%- if include.note %}
-      <p>{{ include.note }}</p>
-      {%- endif %}
-    </div>
-  </footer>
+<footer><nav class="w" aria-label="{{ shell.footer }}">
+  <a href="{{ family }}">{{ shell.search }}</a>
+  <a href="{{ family }}tools/">{{ shell.tools }}</a>
+  <a href="{{ family }}blog/">{{ shell.blog }}</a>
+  <a href="{{ family }}#contact">{{ shell.contact }}</a>
+  <a href="https://github.com/maschinenlesbar-org">GitHub</a>
+  {%- for alt in alternates %}
+  {%- unless alt.lang == page.lang %}
+  <a href="{{ alt.url | relative_url }}" hreflang="{{ alt.lang }}" lang="{{ alt.lang }}"><span class="hidden" lang="{{ page.lang }}">{{ shell.language }}: </span>{{ site.data.i18n[alt.lang].name }}</a>
+  {%- endunless %}
+  {%- endfor %}
+</nav></footer>

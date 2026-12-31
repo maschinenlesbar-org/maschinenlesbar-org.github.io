@@ -1,14 +1,14 @@
-// node --test kit/sync.test.mjs: copies the kit into two invented sites in a temporary folder.
+// node --test kit/sync.test.mjs: copies the kit into an invented website, search and tool in a temporary folder.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-let root, website, tool;
+let root, website, tool, search;
 
 const run = (script, ...args) => {
   const { status, stdout, stderr } = spawnSync(process.execPath, [script, ...args], { encoding: 'utf8' });
@@ -22,10 +22,10 @@ beforeEach(() => {
   tool = join(root, 'cli/one-cli/site');
   cpSync(here, join(website, 'kit'), { recursive: true });
   mkdirSync(join(website, 'site/_data'), { recursive: true });
-  mkdirSync(join(website, 'site/assets/css'), { recursive: true });
   mkdirSync(tool, { recursive: true });
-  writeFileSync(join(website, 'site/_data/sites.yml'), '# the sites\n- one-cli\n');
-  writeFileSync(join(website, 'site/assets/css/site.css'), 'main { padding: 0 }\n');
+  search = join(root, 'search/portal/static');
+  mkdirSync(search, { recursive: true });
+  writeFileSync(join(website, 'site/_data/tools.json'), '[{ "de": "Eins", "tools": [{ "repo": "one-cli", "bin": "one" }] }]');
   assert.equal(sync().status, 0);
 });
 afterEach(() => rmSync(root, { recursive: true, force: true }));
@@ -37,9 +37,12 @@ test('after copying, the check finds nothing', () => {
   assert.equal(run(join(tool, 'scripts/check-kit.mjs')).status, 0);
 });
 
-test('the website gets only what all sites share', () => {
+test('each site gets its part: the website, the search, a tool with its entry in the list', () => {
   assert.ok(existsSync(join(website, 'site/_includes/site-header.html')));
   assert.ok(!existsSync(join(website, 'site/_plugins/project.rb')));
+  assert.deepEqual(readdirSync(search).sort(), ['kit.json', 'style.css']);
+  assert.equal(readFileSync(join(search, 'style.css'), 'utf8'), readFileSync(join(tool, 'assets/css/style.css'), 'utf8'));
+  assert.equal(JSON.parse(readFileSync(join(tool, '_data/tool.json'), 'utf8')).bin, 'one');
 });
 
 test('one changed byte is named, by both checks, and not overwritten', () => {
@@ -74,13 +77,15 @@ test('a change of the kit needs a new version; an older copy is only a note', ()
   assert.match(sync('--check').output, /1 CLI sites at version 99/);
 });
 
-test('a shared colour must not get another value in a site', () => {
-  const css = join(website, 'site/assets/css/site.css');
-  writeFileSync(css, ':root { --own: 1px; }\n@media (prefers-color-scheme: dark) { :root { --brand: red; } }\n');
-  const { status, output } = sync('--check');
-  assert.equal(status, 1);
-  assert.match(output, /dark --brand should be hsl\(200 85% 64%\)/);
-  assert.doesNotMatch(output, /--own|light/);
+test('every tool has its texts in both languages, and an example that calls it', () => {
+  const groups = JSON.parse(readFileSync(join(here, '../site/_data/tools.json'), 'utf8'));
+  for (const tool of groups.flatMap((group) => group.tools)) {
+    for (const lang of ['de', 'en']) {
+      for (const key of ['title', 'by', 'text']) assert.ok(tool[lang][key], `${tool.repo}: ${lang}.${key}`);
+      assert.ok(tool[lang].text.startsWith(`\`${tool.bin}\` `), tool.repo);
+    }
+    assert.ok(tool.example.startsWith(`${tool.bin} `), tool.repo);
+  }
 });
 
 test('the texts of header and footer have the same keys in both languages', () => {

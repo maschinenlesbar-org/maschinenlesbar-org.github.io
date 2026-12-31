@@ -11,15 +11,9 @@ sitemap: false
 ---
 {%- assign en = site.data.i18n.en.notfound -%}
 {%- assign de = site.data.i18n.de.notfound -%}
-<section class="hero flow">
-  <p class="eyebrow">404</p>
-  <h1>{{ en.title }}</h1>
-  <p class="intro">{{ en.text }}</p>
-  <p class="link-row"><a href="{{ '/' | relative_url }}">{{ en.home }} →</a> <a href="{{ site.plugins_url }}">{{ en.tools }} →</a></p>
-</section>
-
-<section class="hero flow" lang="de">
-  <h2>{{ de.title }}</h2>
-  <p class="intro">{{ de.text }}</p>
-  <p class="link-row"><a href="{{ '/de/' | relative_url }}">{{ de.home }} →</a> <a href="{{ site.plugins_url }}de/">{{ de.tools }} →</a></p>
-</section>
+<h1>{{ en.title }}</h1>
+<p>{{ en.text }} <a href="{{ '/' | relative_url }}">{{ en.home }}</a> · <a href="{{ '/tools/' | relative_url }}">{{ en.tools }}</a></p>
+<div lang="de">
+<h2>{{ de.title }}</h2>
+<p>{{ de.text }} <a href="{{ '/de/' | relative_url }}">{{ de.home }}</a> · <a href="{{ '/de/tools/' | relative_url }}">{{ de.tools }}</a></p>
+</div>

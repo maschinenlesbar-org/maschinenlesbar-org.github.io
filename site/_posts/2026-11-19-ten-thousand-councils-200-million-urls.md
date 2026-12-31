@@ -7,7 +7,7 @@ description: >-
   crawling every URL, ranking the link graph and storing URLs as more than strings.
 ---
 
-Germany has just under 11,000 municipalities. Each has a council, committees, councilors, parties, a gazette, press releases, and, in most cases, a council information system that makes every meeting, agenda item, and document available online. Over one term, or five years in most Länder, this quickly sums up to 200 million URLs. This page explains why and how that number affects the [search index]({{ '/search/' | relative_url }}).
+Germany has just under 11,000 municipalities. Each has a council, committees, councilors, parties, a gazette, press releases, and, in most cases, a council information system that makes every meeting, agenda item, and document available online. Over one term, or five years in most Länder, this quickly sums up to 200 million URLs. This page explains why and how that number affects the [search index]({{ '/' | relative_url }}).
 
 ## Nobody tells you what's there
 

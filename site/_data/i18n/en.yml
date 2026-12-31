@@ -1,110 +1,92 @@
-# English interface strings. de.yml must have exactly the same keys (the build fails
-# otherwise). The menu labels come from the pages themselves (_data/nav.yml).
+# English interface strings. Same keys as de.yml, or the build fails.
+# Header and footer are in _data/shell.yml, the tools in _data/tools.json.
 
 name: English
 
 site:
   title: maschinenlesbar.org
+  home_title: "maschinenlesbar.org – Search engine for German politics and government"
   description: >-
-    A search index over 12,000 German public-sector sources and open-source tools for
-    the official APIs: on the web, the command line and over MCP.
-  # The home page's <title>, the locale for Open Graph, and the default link-preview image
-  # (rendered from scripts/social-image.html).
-  home_title: "maschinenlesbar.org: German public-sector information, searchable and machine-readable"
+    Searches about 11,000 websites of German parliaments, ministries, authorities,
+    municipalities, parties and members of parliament, also through MCP.
   locale: en_US
   image: /assets/img/social-en.png
-  image_alt: "maschinenlesbar.org: German public-sector information, searchable and machine-readable."
+  image_alt: "maschinenlesbar.org: Search engine for German politics and government"
 
-status:
-  available: Available
-  invited: By invitation
-  making: In the making
-
-hero:
-  eyebrow: Open data, machine-readable
-  title: German public-sector information, for people and agents
-  intro: >-
-    trying to make government machine readable since 2012
+start:
+  title: Search engine for German politics and government
   lead: >-
-    A search index over around 12,000 public sources, from the Bundestag down to individual
-    municipalities, and tools for the official APIs of federal, state and local
-    bodies. One finds the source, the other fetches its live, structured data.
-
-halves:
-  title: Two halves, one system
-  search_question: Where is it?
-  search_title: Search index
-  search_text: >-
-    Full-text search across the German public web, federal to municipal. Every hit says
-    where it comes from.
-  tools_question: What does the source say right now?
-  cli_title: Command-line tools
-  cli_text: >-
-    One tool per official API, for people and scripts.
-  mcp_title: MCP servers
+    It covers about 11,000 websites of parliaments, ministries, authorities, districts, towns
+    and municipalities, of parties and members of parliament. Nothing else.
+  words: Search words, in German
+  search: Search
+  access: The search is in German and needs an account.
+  login: Log in
+  or: or
+  invite: use an invitation code
+  example: "Example: “hebesatz grundsteuer 2026 beschluss” (property tax rate, 2026, decision)"
+  sources_title: What is searched
+  sources:
+    - ["Federal and state level", "Bundestag, Bundesrat, state parliaments, ministries and authorities"]
+    - ["Local level", "Districts, towns and municipalities with their council information systems"]
+    - ["Parties and politicians", "Parties, parliamentary groups and the websites of members of parliament"]
+    - ["Not included", "Media, companies and interest groups"]
+  sources_text: >-
+    Full text of web pages and PDF files. Every result leads to the original and shows when it
+    was saved.
+  mcp_title: Search with an AI program
   mcp_text: >-
-    The same APIs for agents: answers to the questions an agent asks, on the same client
-    as the command-line tool.
-  handoff: >-
-    The handoff is the point. The index finds a source, and the matching tool fetches
-    its live data. When a tool's answer cites a document, the index has it in full.
-  more: How it fits together
+    The search is also available as an MCP server. Add the address to your AI program once and
+    log in. After that it can search the same sources and read the pages it finds.
+  price_title: What it costs
+  price_text: >-
+    The search will cost money. In return there is no advertising, and we do not sell data
+    about you. We do not store what you search for.
+  price_now: It is free while we are testing. You can get an invitation code
+  price_ask: on Discord
+  tools_title: Tools for measurements, statistics and registers
+  tools_text: >-
+    Authorities offer this kind of data through interfaces (APIs). There are 34 command-line
+    programs for them here, almost all of them also as MCP servers. They are free and open
+    source.
+  tools_all: All tools
+  contact_title: Contact
+  contact_text: We answer questions on
 
-surfaces:
-  title: For people and for agents
-  web_title: In the browser
-  web_text: >-
-    Search the corpus on the web and go from each hit to its original. In German; you need
-    an invitation code.
-  cli_title: On the command line
-  cli_text: >-
-    One command-line tool per API, on npm, with skills that teach Claude Code to use it.
-  mcp_title: For agents, over MCP
-  mcp_text: >-
-    One MCP server per API, on npm and as a container image, to run yourself. The search
-    tool and hosted servers, finding and fetching from one endpoint, are next.
+tools:
+  title: Tools for data from German authorities and parliaments
+  lead: >-
+    34 command-line programs. They fetch data directly from each source. 33 are also available
+    as MCP servers for Claude and other AI programs. All are free and open source.
+  documents: For documents such as decisions, statutes and parliamentary questions, use the
+  search: search
+  key: needs a key
+  account: needs an account
+  plugins_title: All of them in Claude Code
+  plugins_text: >-
+    The plugins teach Claude Code to use the programs. Add the marketplace once:
+  licence_title: Licence
+  licence_text: >-
+    The code is licensed under the AGPL-3.0: you may use and change it. Whoever offers a changed
+    version as a service must publish the changes. The data is subject to the terms of the body
+    it comes from.
 
 blog:
   title: Blog
-  intro: Notes on the search index, the tools, releases, and the APIs behind them.
-  latest: From the blog
-  all: All posts
+  intro: News about the search, the tools and the sources.
   back: All posts
-  empty: No posts yet.
-  date_format: "%-d %B %Y"
+  feed: Subscribe to the blog (Atom)
+  day_dot: ""
+  months: [January, February, March, April, May, June, July, August, September, October, November, December]
   feed_title: maschinenlesbar.org blog
-
-links:
-  title: Elsewhere
-  tools_title: Tools and Claude Code plugins
-  tools_text: >-
-    Every command-line tool, with its own website, and the skills that teach Claude Code to
-    use it.
-  github_title: GitHub
-  github_text: The source code of every tool, its issues and its releases.
-  npm_title: npm
-  npm_text: "Every tool as an npm package under <code>@maschinenlesbar.org</code>."
-
-contact:
-  title: Contact
-  text: >-
-    Questions, ideas or feedback? Reach us on Discord: join the server and write to us
-    there.
-  link: Join the Discord server
 
 notfound:
   title: Page not found
-  text: >-
-    There is nothing at this address. The page may have moved, or the link may have a typo
-    in it.
-  home: maschinenlesbar.org home page
-  tools: Every tool and its website
+  text: There is nothing at this address.
+  home: Start page
+  tools: All tools
 
 copy:
   label: Copy
   copied: Copied
-  failed: Copying failed — select the text instead.
-
-footer:
-  feed: Atom feed
-  license: AGPL-3.0-or-later
+  failed: Copying failed. Please select the text.

@@ -30,7 +30,7 @@ Oder ohne etwas außer Docker zu installieren:
 claude mcp add fim-portal -- docker run -i --rm ghcr.io/maschinenlesbar-org/fim-portal-mcp:latest
 ```
 
-Die Seite jeder API in der [Tool-Übersicht]({{ site.plugins_url }}de/#mcp) zeigt die Befehle für ihren Server; die `MCP.md` im jeweiligen Repository beschreibt andere Clients, die Optionen und Zugangsdaten. Wo eine API ihren Schlüssel veröffentlicht, holt der Server ihn beim ersten Aufruf, wie es `obtain-key` in der CLI tut. Die beiden GENESIS-Server brauchen ein Konto und verlangen über HTTP ein eigenes Bearer-Token.
+Die Seite jeder API in der [Tool-Übersicht]({{ '/de/tools/' | relative_url }}) zeigt die Befehle für ihren Server; die `MCP.md` im jeweiligen Repository beschreibt andere Clients, die Optionen und Zugangsdaten. Wo eine API ihren Schlüssel veröffentlicht, holt der Server ihn beim ersten Aufruf, wie es `obtain-key` in der CLI tut. Die beiden GENESIS-Server brauchen ein Konto und verlangen über HTTP ein eigenes Bearer-Token.
 
 Manche APIs setzen Grenzen, die der Server einhalten muss. Die Tagesschau-API erlaubt 60 Anfragen pro Stunde. Ihr Server zählt mit und sagt an der Grenze, wann die nächste Anfrage möglich ist, statt gesperrt zu werden.
 
@@ -49,4 +49,4 @@ gh attestation verify oci://ghcr.io/maschinenlesbar-org/fim-portal-mcp:0.10.0 \
 
 Die Plugins für Claude Code starten keinen Server: Ein Plugin, das einen Befehl startet, der vielleicht nicht installiert ist, müsste ihn installieren, und die Plugins installieren nie etwas. Die Server laufen dort, wo Sie sie hinstellen.
 
-Als Nächstes kommen das Such-Tool über den [Index]({{ '/de/search/' | relative_url }}) und gehostete Server, damit sich eine Quelle finden und ihre aktuellen Daten abrufen lassen, über einen Endpunkt.
+Als Nächstes kommen das Such-Tool über den [Index]({{ '/de/' | relative_url }}) und gehostete Server, damit sich eine Quelle finden und ihre aktuellen Daten abrufen lassen, über einen Endpunkt.

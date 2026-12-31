@@ -3,15 +3,13 @@ layout: default
 ---
 {%- include lang.html -%}
 {%- assign posts = site.posts | where: "lang", page.lang -%}
-<section class="hero flow">
-  <h1>{{ t.blog.title }}</h1>
-  <p class="intro">{{ t.blog.intro }}</p>
-</section>
-
-<section class="flow">
-  {%- if posts.size > 0 %}
-  {% include post-list.html posts=posts %}
-  {%- else %}
-  <p>{{ t.blog.empty }}</p>
-  {%- endif %}
-</section>
+<h1>{{ t.blog.title }}</h1>
+<p class="lead">{{ t.blog.intro }}</p>
+<ul class="list">
+  {%- for post in posts %}
+  <li><h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+    <p class="from"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{% include day.html date=post.date %}</time></p>
+    <p>{{ post.excerpt | strip_html | strip }}</p></li>
+  {%- endfor %}
+</ul>
+<p><a href="{{ feed | relative_url }}">{{ t.blog.feed }}</a></p>

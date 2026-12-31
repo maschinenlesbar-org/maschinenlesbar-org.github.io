@@ -8,7 +8,7 @@ description: >-
   Zeichenketten speichern muss.
 ---
 
-Deutschland hat knapp 11.000 Gemeinden. Jede hat einen Rat, Ausschüsse, Ratsmitglieder, Parteien, ein Amtsblatt, Pressemitteilungen und meist ein Ratsinformationssystem, das jede Sitzung, jeden Tagesordnungspunkt und jedes Dokument online stellt. Über eine Wahlperiode, in den meisten Ländern fünf Jahre, kommen so leicht 200 Millionen URLs zusammen. In diesem Beitrag geht es darum, warum, und was diese Zahl für den [Suchindex]({{ '/de/search/' | relative_url }}) bedeutet.
+Deutschland hat knapp 11.000 Gemeinden. Jede hat einen Rat, Ausschüsse, Ratsmitglieder, Parteien, ein Amtsblatt, Pressemitteilungen und meist ein Ratsinformationssystem, das jede Sitzung, jeden Tagesordnungspunkt und jedes Dokument online stellt. Über eine Wahlperiode, in den meisten Ländern fünf Jahre, kommen so leicht 200 Millionen URLs zusammen. In diesem Beitrag geht es darum, warum, und was diese Zahl für den [Suchindex]({{ '/de/' | relative_url }}) bedeutet.
 
 ## Niemand sagt, was da ist
 

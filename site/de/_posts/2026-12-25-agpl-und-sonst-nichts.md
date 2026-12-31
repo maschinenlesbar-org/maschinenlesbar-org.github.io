@@ -31,4 +31,4 @@ Die Daten, die die Tools abrufen, fallen nicht unter die Lizenz des Codes. Jede 
 
 Externe Code-Beiträge nehmen wir weiterhin nicht an, und eine Contributor-Vereinbarung gab es nie. Fehlerberichte sind willkommen, Forks unter der AGPL ebenso.
 
-Die Einzelheiten stehen in der `LICENSING.md` jedes Repositorys. Was Open Source ist und was ein Dienst, steht auf der [Open-Source-Seite]({{ '/de/open-source/' | relative_url }}).
+Die Einzelheiten stehen in der `LICENSING.md` jedes Repositorys. Was Open Source ist und was ein Dienst, steht auf der [Open-Source-Seite]({{ '/de/tools/' | relative_url }}).

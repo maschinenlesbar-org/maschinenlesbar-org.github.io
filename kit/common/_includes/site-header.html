@@ -1,26 +1,20 @@
 {%- comment -%}
-  The header of every website: maschinenlesbar.org, the part this site is, its menu, the
-  language. Parameters: `part` and `part_href` (left out on the organisation website) and
-  `menu` (the <li> elements). Reads `alternates`, the page in all languages, from the layout.
+  The header of every website. The first row is the same everywhere; `section` says where in
+  it this page is: search, tools or blog. `sub` is the second row of a tool's website.
 {%- endcomment -%}
 {%- include shell.html -%}
-<a class="sr-only skip-link" href="#main">{{ shell.skip }}</a>
-
-  <header class="site-header">
-    <nav class="container" aria-label="{{ shell.menu }}">
-      <div class="site-names">
-        <a class="brand" href="{{ family }}">maschinenlesbar<span class="brand-tld">.org</span></a>
-        {%- if include.part %}
-        <a class="part" href="{{ include.part_href }}">{{ include.part }}</a>
-        {%- endif %}
-      </div>
-      <ul role="list">
-        {{ include.menu | strip }}
-        {%- for alt in alternates %}
-        {%- unless alt.lang == page.lang %}
-        <li class="lang-switch"><a href="{{ alt.url | relative_url }}" hreflang="{{ alt.lang }}" lang="{{ alt.lang }}"><span class="sr-only" lang="{{ page.lang }}">{{ shell.language }}: </span>{{ site.data.i18n[alt.lang].name }}</a></li>
-        {%- endunless %}
-        {%- endfor %}
-      </ul>
+<a class="hidden skip" href="#main">{{ shell.skip }}</a>
+<header>
+  <div class="top"><div class="w">
+    <a class="brand" href="{{ family }}">maschinenlesbar.org</a>
+    <nav aria-label="{{ shell.menu }}">
+      <a href="{{ family }}"{% if include.section == 'search' %} aria-current="{% if include.sub or page.ref != 'home' %}true{% else %}page{% endif %}"{% endif %}>{{ shell.search }}</a>
+      <a href="{{ family }}tools/"{% if include.section == 'tools' %} aria-current="{% if page.ref == 'tools' %}page{% else %}true{% endif %}"{% endif %}>{{ shell.tools }}</a>
+      <a href="{{ family }}blog/"{% if include.section == 'blog' %} aria-current="{% if page.ref == 'blog' %}page{% else %}true{% endif %}"{% endif %}>{{ shell.blog }}</a>
     </nav>
-  </header>
+    <div class="account"><a href="{{ site.data.shell.search_url }}login">{{ shell.login }}</a></div>
+  </div></div>
+  {%- if include.sub %}
+  <div class="top sub"><div class="w">{{ include.sub | strip }}</div></div>
+  {%- endif %}
+</header>

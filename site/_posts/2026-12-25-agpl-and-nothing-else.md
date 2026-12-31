@@ -31,4 +31,4 @@ The data the tools fetch isn't covered by the code's licence. Each API sets its 
 
 We still don't accept external code contributions, and there has never been a contributor agreement. Bug reports are welcome, and so are forks under the AGPL.
 
-Each repository's `LICENSING.md` has the details. What is open source and what is a service is on the [open source page]({{ '/open-source/' | relative_url }}).
+Each repository's `LICENSING.md` has the details. What is open source and what is a service is on the [open source page]({{ '/tools/' | relative_url }}).

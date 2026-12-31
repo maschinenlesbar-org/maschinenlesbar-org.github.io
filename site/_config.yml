@@ -1,18 +1,11 @@
-# The maschinenlesbar.org website, served at the organisation root: the home page, the
-# pages on the search index, the tools and open source vs. service, and a blog.
-# Same stack as the plugin marketplace site and the CLI websites: Jekyll, banira web
-# components, Fylgja CSS. Built and deployed by .github/workflows/pages.yml.
+# The maschinenlesbar.org website, served at the organisation root: the start page of the
+# search, the list of tools and a blog. Built with Jekyll and one banira web component, like
+# the tools' own websites. Built and deployed by .github/workflows/pages.yml.
 
 url: https://maschinenlesbar.org
 baseurl: ""
 org: maschinenlesbar-org
 npm_scope: maschinenlesbar.org
-
-# The plugin marketplace site lists every tool; the home page links it.
-plugins_url: https://maschinenlesbar.org/plugins/
-
-marketplace: maschinenlesbar
-marketplace_repo: maschinenlesbar-org/plugins
 
 # How to get in touch: the invite link of the Discord server. The home page's contact
 # section links it, and every website's footer leads there.

@@ -4,25 +4,25 @@
 search_url: https://suche.maschinenlesbar.org/
 
 en:
-  separator: " — "
-  menu: Main
-  language: Language
+  separator: " – "
   skip: Skip to content
-  family: maschinenlesbar.org
-  search: Search (in German)
+  menu: Main menu
+  search: Search
   tools: Tools
-  open_source: Open source
   blog: Blog
+  login: Log in
+  footer: More
   contact: Contact
+  language: Language
 
 de:
   separator: " – "
-  menu: Hauptnavigation
-  language: Sprache
   skip: Zum Inhalt springen
-  family: maschinenlesbar.org
+  menu: Hauptmenü
   search: Suche
   tools: Tools
-  open_source: Open Source
   blog: Blog
+  login: Anmelden
+  footer: Weiteres
   contact: Kontakt
+  language: Sprache
