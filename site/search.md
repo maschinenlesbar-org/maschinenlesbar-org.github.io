@@ -26,13 +26,12 @@ and not general media; that line is drawn per host and nowhere else.
   notices, council papers and speeches. An open-source page-type classifier tells them
   apart from listings, calendars, search result pages and login forms.
 
-A page that changes is kept as a new version, so a document can be read as it stood on a
-given date.
+Only the latest copy of a page is kept, not its earlier versions. Every hit says when that copy
+was saved.
 
 ## Search
 
-One API over both datasets: full-text search, facets, and documents as of a
-date. Every hit carries its provenance: the source, the URL, and when it was fetched. The
+One API over both datasets: full-text search and facets. Every hit carries its provenance: the source, the URL, and when it was fetched. The
 same API serves two surfaces:
 
 - **[Web search]({{ site.data.shell.search_url }})**, for people, in German. {% include status.html status="invited" %}

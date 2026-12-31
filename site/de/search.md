@@ -27,13 +27,12 @@ keine allgemeinen Medien; diese Grenze wird pro Host gezogen und nirgends sonst.
   Seitentyp-Klassifikator trennt sie von Übersichtslisten, Kalendern, Suchergebnisseiten
   und Login-Formularen.
 
-Ändert sich eine Seite, wird sie als neue Version aufbewahrt. So lässt sich ein Dokument
-lesen, wie es an einem bestimmten Tag aussah.
+Aufbewahrt wird nur die jeweils letzte Kopie einer Seite, nicht ihre früheren Fassungen.
+Jeder Treffer nennt den Tag, an dem sie gespeichert wurde.
 
 ## Suche
 
-Eine Schnittstelle für beide Datensätze: Volltextsuche, Filter und Dokumente
-zu einem Stichtag. Jeder Treffer nennt seine Herkunft: die Quelle, die URL und wann sie
+Eine Schnittstelle für beide Datensätze: Volltextsuche und Filter. Jeder Treffer nennt seine Herkunft: die Quelle, die URL und wann sie
 abgerufen wurde. Dieselbe Schnittstelle bedient zwei Oberflächen:
 
 - **[Websuche]({{ site.data.shell.search_url }})** für Menschen. {% include status.html status="invited" %}
