@@ -63,6 +63,9 @@ jobs:
       - name: Test components (banira test + lint)
         run: npm test
 
+      - name: Test the script that copies the shared files
+        run: node --test ../kit/sync.test.mjs
+
       - name: Build assets (Fylgja CSS, banira components)
         run: npm run build:assets
 

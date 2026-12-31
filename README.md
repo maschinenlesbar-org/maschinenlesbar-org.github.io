@@ -45,6 +45,8 @@ site/_data/sites.yml        the other sites under the domain (plugins, every CLI
 site/components/*.ts        banira web components: <copy-command>
 site/assets/css/site.css    site styles on top of Fylgja
 site/scripts/vendor-css.mjs copies the pinned Fylgja stylesheets into assets/vendor/
+kit/                        the originals of the files shared by all websites, see below
+site/kit.json               version and checksums of the shared files copied into this site
 .github/workflows/pages.yml builds site/ and deploys it to GitHub Pages
 ```
 
@@ -115,6 +117,35 @@ npm run serve        # http://127.0.0.1:4000/
 npm run build        # into site/_site/
 npm test             # banira test + lint for the components
 ```
+
+## The kit: files shared by all websites
+
+This site, the plugin marketplace site and the 34 CLI sites share files. Their originals are
+in `kit/`, and every repository has copies, so each site builds on its own.
+
+```
+kit/VERSION          a whole number, raised with every change of the kit
+kit/common/          copied to all 36 sites
+kit/cli/             copied to the CLI sites as well: layouts, texts, styles, build scripts
+kit/tokens.css       the shared colours and measures; compared with every site.css, not copied yet
+kit/sync.mjs         copies and checks; it never commits or publishes
+kit/sync.test.mjs    its tests
+```
+
+To change a shared file:
+
+1. Edit it in `kit/` and raise `kit/VERSION`.
+2. Copy it to one site and build that: `node kit/sync.mjs fim-portal-cli`. While trying things
+   out, `--force` copies again without a new version.
+3. Copy it to all: `node kit/sync.mjs`. It stops at a copy that was edited in its repository
+   instead of overwriting it.
+4. Commit in every repository. A CLI site is published by its next release, or by running its
+   `docs.yml` by hand.
+
+`node kit/sync.mjs --check` lists version and edited files of every site. An edited copy is an
+error, an older version only a note. Each site also checks its own copies before it is built
+(`npm run check:kit`). The script expects the repositories where they are in the workspace:
+`plugins` next to this one, the CLIs in `../../cli/`.
 
 ## Publishing
 
