@@ -8,7 +8,7 @@
 //
 // kit/common/ goes to all sites, kit/cli/ to the websites of the command-line tools, which also
 // get their entry from site/_data/tools.json. The search (../../search, or the folder in
-// SEARCH_DIR) gets only the stylesheet. After a change here, raise kit/VERSION.
+// SEARCH_DIR) gets the stylesheet and the tools whose source it has. After a change here, raise kit/VERSION.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -36,13 +36,18 @@ const forTools = { ...common, ...filesIn('cli') };
 
 const tools = JSON.parse(readFileSync(join(website, 'site/_data/tools.json'), 'utf8')).flatMap((group) => group.tools);
 
+/** For the line below the results of the search: tools for websites that are in it. */
+const forSearch = tools
+  .filter((tool) => tool.documents)
+  .map((tool) => ({ source: tool.documents, title: tool.de.title, repo: tool.repo }));
+
 /** Everything that gets files from here: {name, folder, files, group}. */
 const sites = () => [
   { name: 'website', folder: join(website, 'site'), files: common, group: 'website' },
   {
     name: 'search',
     folder: join(process.env.SEARCH_DIR ?? resolve(website, '../../search'), 'portal/static'),
-    files: { 'style.css': common['assets/css/style.css'] },
+    files: { 'style.css': common['assets/css/style.css'], 'tools.json': JSON.stringify(forSearch, null, 2) + '\n' },
     group: 'search',
   },
   ...tools.map((tool) => ({

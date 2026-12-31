@@ -25,7 +25,7 @@ beforeEach(() => {
   mkdirSync(tool, { recursive: true });
   search = join(root, 'search/portal/static');
   mkdirSync(search, { recursive: true });
-  writeFileSync(join(website, 'site/_data/tools.json'), '[{ "de": "Eins", "tools": [{ "repo": "one-cli", "bin": "one" }] }]');
+  writeFileSync(join(website, 'site/_data/tools.json'), '[{ "de": "Eins", "tools": [{ "repo": "one-cli", "bin": "one", "documents": "one.de", "de": { "title": "Eins" } }] }]');
   assert.equal(sync().status, 0);
 });
 afterEach(() => rmSync(root, { recursive: true, force: true }));
@@ -40,7 +40,8 @@ test('after copying, the check finds nothing', () => {
 test('each site gets its part: the website, the search, a tool with its entry in the list', () => {
   assert.ok(existsSync(join(website, 'site/_includes/site-header.html')));
   assert.ok(!existsSync(join(website, 'site/_plugins/project.rb')));
-  assert.deepEqual(readdirSync(search).sort(), ['kit.json', 'style.css']);
+  assert.deepEqual(readdirSync(search).sort(), ['kit.json', 'style.css', 'tools.json']);
+  assert.deepEqual(JSON.parse(readFileSync(join(search, 'tools.json'), 'utf8')), [{ source: 'one.de', title: 'Eins', repo: 'one-cli' }]);
   assert.equal(readFileSync(join(search, 'style.css'), 'utf8'), readFileSync(join(tool, 'assets/css/style.css'), 'utf8'));
   assert.equal(JSON.parse(readFileSync(join(tool, '_data/tool.json'), 'utf8')).bin, 'one');
 });

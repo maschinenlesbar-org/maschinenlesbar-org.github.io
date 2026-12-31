@@ -1,6 +1,6 @@
 {
   "about": "Shared files, copied from kit/ in maschinenlesbar-org/maschinenlesbar-org.github.io. Do not edit them here.",
-  "version": 3,
+  "version": 4,
   "files": {
     "Gemfile": "d9dc17c0c07c51b47402e13acc566981b670dd7507c61702f5f04ce44bb90d6e",
     "Gemfile.lock": "ccb6b89f9b886e9451fe8caea62f9d83ea8a3950ce10eb98b47fd5994caf1844",

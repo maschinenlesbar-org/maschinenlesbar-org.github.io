@@ -98,7 +98,8 @@ kit/sync.mjs         copies and checks; it never commits or publishes
 kit/sync.test.mjs    its tests
 ```
 
-The search gets only `style.css`, in `portal/static/`; its header is in `portal/pages.py` and has to
+The search gets `style.css` and `tools.json` (tools with `documents`, for the line below its results), in
+`portal/static/`; its header is in `portal/pages.py` and has to
 be changed with `site-header.html`. The login page repeats the colours and the menu
 (`portal/keycloak/theme/`).
 
