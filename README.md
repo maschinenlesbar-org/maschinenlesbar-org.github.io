@@ -114,8 +114,8 @@ To change a shared file:
    out, `--force` copies again without a new version.
 3. Copy it to all: `node kit/sync.mjs`. It stops at a copy that was edited in its repository
    instead of overwriting it.
-4. Commit in every repository. A CLI site is published by its next release, or by running its
-   `docs.yml` by hand.
+4. Commit in every repository. Pushing `main` publishes a CLI site when `site/` changed, without
+   a release of the program.
 
 `node kit/sync.mjs --check` lists version and edited files of every site. An edited copy is an
 error, an older version only a note. Each site also checks its own copies before it is built
