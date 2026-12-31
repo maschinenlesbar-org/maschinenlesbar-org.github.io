@@ -21,6 +21,7 @@ nav:
 
 status:
   available: Verfügbar
+  invited: Mit Einladung
   making: In Arbeit
 
 hero:
@@ -38,8 +39,7 @@ halves:
   search_question: Wo steht das?
   search_title: Suchindex
   search_text: >-
-    Volltext- und semantische Suche im öffentlichen deutschen Web, vom Bund bis zur
-    Kommune. Jeder Treffer sagt, woher er stammt.
+    Volltextsuche im öffentlichen deutschen Web, vom Bund bis zur Kommune. Jeder Treffer sagt, woher er stammt.
   wrappers_question: Was sagt die Quelle gerade?
   cli_title: schland cli
   cli_text: >-
@@ -59,7 +59,8 @@ surfaces:
   title: Für Menschen und für Agenten
   web_title: Im Browser
   web_text: >-
-    Den Bestand im Web durchsuchen und jedes Dokument mit seiner Herkunft lesen.
+    Den Bestand im Web durchsuchen und von jedem Treffer zum Original gelangen. Dafür
+    brauchen Sie einen Einladungscode.
   cli_title: Auf der Kommandozeile
   cli_text: >-
     Ein Kommandozeilen-Tool pro API, auf npm, dazu Skills, mit denen Claude Code es
@@ -113,6 +114,7 @@ copy:
 
 footer:
   tagline: Staat und Verwaltung, durchsuchbar und maschinenlesbar.
+  search: Suche
   plugins: Plugins für Claude Code
   contact: Kontakt über Discord
   feed: Atom-Feed

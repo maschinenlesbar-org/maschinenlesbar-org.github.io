@@ -23,6 +23,7 @@ nav:
 
 status:
   available: Available
+  invited: By invitation
   making: In the making
 
 hero:
@@ -40,8 +41,8 @@ halves:
   search_question: Where is it?
   search_title: Search index
   search_text: >-
-    Full-text and semantic search across the German public web, federal to municipal. Every
-    hit says where it comes from.
+    Full-text search across the German public web, federal to municipal. Every hit says
+    where it comes from.
   wrappers_question: What does the source say right now?
   cli_title: schland cli
   cli_text: >-
@@ -60,7 +61,8 @@ surfaces:
   title: For people and for agents
   web_title: In the browser
   web_text: >-
-    Search the corpus on the web and read every document with its provenance.
+    Search the corpus on the web and go from each hit to its original. In German; you need
+    an invitation code.
   cli_title: On the command line
   cli_text: >-
     One command-line tool per API, on npm, with skills that teach Claude Code to use it.
@@ -112,6 +114,7 @@ copy:
 
 footer:
   tagline: German public-sector information, searchable and machine-readable.
+  search: Search (in German)
   plugins: Claude Code plugins
   contact: Contact on Discord
   feed: Atom feed

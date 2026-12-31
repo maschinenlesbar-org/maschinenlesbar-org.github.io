@@ -9,7 +9,7 @@ description: "A maintained search index over around 12,000 German public-sector 
 intro: >-
   A maintained index of the German public web, from the Bundestag down to individual
   municipalities: searchable by people in the browser and by agents over MCP.
-status: making
+status: invited
 ---
 
 ## The corpus
@@ -31,11 +31,12 @@ given date.
 
 ## Search
 
-One API over both datasets: full-text and hybrid search, facets, and documents as of a
+One API over both datasets: full-text search, facets, and documents as of a
 date. Every hit carries its provenance: the source, the URL, and when it was fetched. The
 same API serves two surfaces:
 
-- **Web search**, for people. {% include status.html status="making" %}
+- **[Web search]({{ site.search_url }})**, for people, in German. {% include status.html status="invited" %}
+  You need an invitation code; ask for one [on Discord]({{ site.discord_url }}).
 - **A search tool over MCP**, for agents. {% include status.html status="making" %}
 
 ## From a hit to live data

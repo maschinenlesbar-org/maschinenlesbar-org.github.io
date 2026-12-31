@@ -9,7 +9,7 @@ description: "Ein gepflegter Suchindex über rund 12.000 Quellen aus Staat und V
 intro: >-
   Ein gepflegter Index des öffentlichen deutschen Webs, vom Bundestag bis zur einzelnen
   Gemeinde: durchsuchbar für Menschen im Browser und für Agenten über MCP.
-status: making
+status: invited
 ---
 
 ## Der Bestand
@@ -32,11 +32,12 @@ lesen, wie es an einem bestimmten Tag aussah.
 
 ## Suche
 
-Eine Schnittstelle für beide Datensätze: Volltext- und hybride Suche, Filter und Dokumente
+Eine Schnittstelle für beide Datensätze: Volltextsuche, Filter und Dokumente
 zu einem Stichtag. Jeder Treffer nennt seine Herkunft: die Quelle, die URL und wann sie
 abgerufen wurde. Dieselbe Schnittstelle bedient zwei Oberflächen:
 
-- **Websuche** für Menschen. {% include status.html status="making" %}
+- **[Websuche]({{ site.search_url }})** für Menschen. {% include status.html status="invited" %}
+  Sie brauchen einen Einladungscode; fragen Sie [auf Discord]({{ site.discord_url }}) danach.
 - **Ein Such-Tool über MCP** für Agenten. {% include status.html status="making" %}
 
 ## Vom Treffer zu den aktuellen Daten

@@ -1,5 +1,5 @@
 {%- comment -%}
-  A status badge: `available` or `making` (the keys under `status` in _data/i18n).
+  A status badge: `available`, `invited` or `making` (the keys under `status` in _data/i18n).
   Include it with the parameter status="making" (or "available"), also in a page's Markdown.
 {%- endcomment -%}
 {%- assign status_label = site.data.i18n[page.lang].status[include.status] -%}
